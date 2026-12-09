@@ -1,0 +1,218 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 8px);
+  --font-sans: var(--font-clinic-sans);
+  --font-serif: var(--font-clinic-serif);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-light: var(--teal-light);
+  --color-surface: var(--clinic-white);
+  --color-cream: var(--cream);
+  --color-gold: var(--gold);
+  --color-coral: var(--coral);
+  --color-ink: var(--ink);
+  --color-copy-muted: var(--copy-muted);
+  --color-line: var(--line);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+  --font-clinic-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-clinic-serif: Georgia, "Times New Roman", serif;
+  --navy: oklch(0.28131 0.06919 252.258);
+  --navy-dark: oklch(0.21838 0.04894 251.696);
+  --teal: oklch(0.70375 0.12302 182.503);
+  --teal-dark: oklch(0.60041 0.10349 184.679);
+  --teal-soft: oklch(0.96303 0.01807 188.392);
+  --teal-light: oklch(0.812 0.104 181);
+  --clinic-white: oklch(1 0 0);
+  --cream: oklch(0.97706 0.00737 80.721);
+  --gold: oklch(0.79070 0.13307 79.303);
+  --coral: oklch(0.62557 0.19334 23.026);
+  --ink: oklch(0.27808 0.02960 256.848);
+  --copy-muted: oklch(0.55102 0.02336 264.364);
+  --line: oklch(0.92758 0.00581 264.531);
+  --background: var(--clinic-white);
+  --foreground: var(--ink);
+  --card: var(--clinic-white);
+  --card-foreground: var(--ink);
+  --popover: var(--clinic-white);
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: var(--clinic-white);
+  --secondary: var(--teal-soft);
+  --secondary-foreground: var(--navy);
+  --muted: var(--cream);
+  --muted-foreground: var(--copy-muted);
+  --accent: var(--teal-soft);
+  --accent-foreground: var(--navy);
+  --destructive: var(--coral);
+  --destructive-foreground: var(--clinic-white);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--teal);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--navy-dark);
+  --foreground: var(--clinic-white);
+  --card: var(--navy);
+  --card-foreground: var(--clinic-white);
+  --popover: var(--navy);
+  --popover-foreground: var(--clinic-white);
+  --primary: var(--teal);
+  --primary-foreground: var(--navy-dark);
+  --secondary: var(--navy);
+  --secondary-foreground: var(--clinic-white);
+  --muted: var(--navy);
+  --muted-foreground: var(--teal-light);
+  --accent: var(--navy);
+  --accent-foreground: var(--clinic-white);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: var(--teal);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-clinic-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+.page-container {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.hero-wash {
+  background-image: radial-gradient(ellipse at 75% 38%, color-mix(in oklab, var(--teal-soft) 92%, transparent) 0%, transparent 58%);
+}
+
+.clinic-fallback {
+  background: linear-gradient(135deg, var(--teal), var(--navy));
+}
+
+.clinic-avatar {
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px color-mix(in oklab, var(--gold) 20%, transparent);
+}
+
+.map-pattern {
+  background-color: var(--teal-soft);
+  background-image: linear-gradient(color-mix(in oklab, var(--teal) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--teal) 14%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.map-pulse {
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--coral) 42%, transparent);
+  animation: map-pulse 2s infinite;
+}
+
+.urgency-pulse {
+  animation: urgency-pulse 2.4s infinite;
+}
+
+.floating-urgency {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.comparison-before {
+  clip-path: inset(0 calc(100% - var(--slider-position)) 0 0);
+}
+
+.comparison-line {
+  left: var(--slider-position);
+}
+
+.before-photo img {
+  filter: sepia(0.55) saturate(0.7) brightness(0.9) contrast(0.95);
+}
+
+.booking-step {
+  animation: booking-enter 200ms ease-out both;
+}
+
+@keyframes booking-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes map-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--coral) 42%, transparent); }
+  70% { box-shadow: 0 0 0 16px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes urgency-pulse {
+  0%, 100% { box-shadow: 0 8px 26px -9px color-mix(in oklab, var(--coral) 45%, transparent); }
+  50% { box-shadow: 0 8px 30px -5px color-mix(in oklab, var(--coral) 65%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
