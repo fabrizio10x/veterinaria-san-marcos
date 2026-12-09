@@ -13,7 +13,6 @@ import {
   MessageCircle,
   PawPrint,
   PhoneCall,
-  Radio,
   Scissors,
   ShieldAlert,
   ShoppingBag,
@@ -30,7 +29,9 @@ interface HeroSlide {
   tag: string;
 }
 
-type PetSpecies = "Perro" | "Gato";
+type PetSpecies = "Perros" | "Gatos" | "Conejos y Roedores" | "Aves y Exóticos";
+
+type BookingPetOption = "Perro" | "Gato" | "Conejo / Ave" | "Otra mascota";
 
 type NeedId = "chequeo" | "grooming" | "imagenes" | "urgencia" | "petshop";
 
@@ -80,28 +81,28 @@ const GOOGLE_MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(
 const HERO_SLIDES: HeroSlide[] = [
   {
     url: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=2200&q=85",
-    alt: "Perro feliz y saludable en ambiente luminoso",
+    alt: "Perro feliz y saludable a todo color",
     tag: "30+ años cuidando a tu engreído",
   },
   {
     url: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=85",
-    alt: "Gato curioso y tranquilo recibiendo atención veterinaria",
+    alt: "Gato atento y saludable recibiendo cuidado especializado",
     tag: "Medicina Felina y Animales Menores",
   },
   {
-    url: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=2200&q=85",
-    alt: "Perros alegres disfrutando de bienestar y vitalidad",
-    tag: "Chequeo Preventivo, Grooming y Pet Shop",
+    url: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=2200&q=85",
+    alt: "Conejo saludable en atención veterinaria especializada",
+    tag: "Atención Integral para Conejos, Aves y Exóticos",
   },
   {
-    url: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=2200&q=85",
-    alt: "Gato saludable en entorno cálido y seguro",
+    url: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=2200&q=85",
+    alt: "Mascotas felices disfrutando de bienestar y vitalidad",
     tag: "Diagnóstico por Ecografía, Rayos X y Urgencias 24h",
   },
 ];
 
 const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
-  Perro: {
+  Perros: {
     chequeo: {
       id: "chequeo",
       label: "Chequeo / Vacunas",
@@ -127,7 +128,7 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       includes: [
         "Baño con agua temperada y dermocosmética hipoalergénica o medicada",
         "Corte de raza a tijera/máquina, rebaje higiénico y desenredado",
-        "Limpieza de oídos, corte de uñas y despeje de almohadillas",
+        "Limpieza de oídos, corte de uñas y despeje plantar",
       ],
       vetTip:
         "Un baño cada 3 a 4 semanas mantiene su barrera cutánea protegida contra alergias y pulgas.",
@@ -178,7 +179,7 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
         "Te ayudamos a calcular la ración diaria exacta según el peso ideal de tu perro.",
     },
   },
-  Gato: {
+  Gatos: {
     chequeo: {
       id: "chequeo",
       label: "Chequeo / Vacunas",
@@ -187,7 +188,7 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       title: "Medicina Felina Especializada y Vacunación",
       subtitle: "Atención delicada y respetuosa con la naturaleza de tu gato.",
       includes: [
-        "Manejo cat-friendly con baja manipulación y ambiente tranquilo",
+        "Manejo sin estrés con baja manipulación y ambiente tranquilo",
         "Vacunación Triple Felina, Leucemia, Rabia y control antiparasitario",
         "Descarte preventivo renal, urinario y dental en gatos adultos",
       ],
@@ -253,6 +254,163 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       ],
       vetTip:
         "Nunca apliques antipulgas de perro en un gato; consúltanos la dosis exacta según su peso.",
+    },
+  },
+  "Conejos y Roedores": {
+    chequeo: {
+      id: "chequeo",
+      label: "Chequeo / Vacunas",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-emerald-100 text-emerald-800",
+      title: "Consulta Preventiva y Revisión Dental para Lagomorfos y Roedores",
+      subtitle:
+        "Evaluación especializada para conejos, cobayos (cuyes), hámsteres y erizos.",
+      includes: [
+        "Revisión odontológica de incisivos y molares de crecimiento continuo",
+        "Auscultación cardiorrespiratoria, palpación digestiva y control de peso",
+        "Desparasitación externa/interna segura y guía de dieta rica en heno",
+      ],
+      vetTip:
+        "Los dientes de los conejos y cobayos crecen toda la vida; una revisión cada 6 meses evita sobrecrecimiento dental.",
+    },
+    grooming: {
+      id: "grooming",
+      label: "Baño & Corte",
+      intakeService: "Baño / Grooming",
+      badgeColor: "bg-amber-100 text-amber-800",
+      title: "Corte de Uñas, Deslanado y Limpieza Higiénica",
+      subtitle:
+        "Cuidado estético en seco sin inmersión en agua para evitar estrés o hipotermia.",
+      includes: [
+        "Corte anatómico de uñas evitando la vena interna",
+        "Cepillado suave, retiro de mudas y despeje higiénico en razas Angora/Cabeza de León",
+        "Limpieza delicada de glándulas y revisión de almohadillas plantares",
+      ],
+      vetTip:
+        "Los conejos no deben bañarse con agua como los perros; realizamos higiene en seco y corte de uñas seguro.",
+    },
+    imagenes: {
+      id: "imagenes",
+      label: "Ecografía / Rayos X",
+      intakeService: "Ecografía / Rayos X",
+      badgeColor: "bg-sky-100 text-sky-800",
+      title: "Radiografía Dental, Ósea y Ecografía Abdominal",
+      subtitle: "Diagnóstico oportuno de estasis gastrointestinal y raíces dentales.",
+      includes: [
+        "Radiografía de cráneo y raíces dentales para descartar abscesos",
+        "Placas de tránsito digestivo ante sospecha de bolas de pelo o gases",
+        "Ecografía abdominal y reproductiva de alta precisión",
+      ],
+      vetTip:
+        "Ante disminución de apetito o heces muy pequeñas, una placa rápida permite tratar la estasis a tiempo.",
+    },
+    urgencia: {
+      id: "urgencia",
+      label: "Urgencia 24h",
+      intakeService: "Urgencia 24h",
+      badgeColor: "bg-rose-100 text-rose-800",
+      title: "Urgencias 24h para Conejos y Pequeños Mamíferos",
+      subtitle: "Estabilización térmica, hidratación y soporte digestivo inmediato.",
+      includes: [
+        "Atención urgente de estasis gastrointestinal (dejar de comer o defecar)",
+        "Control de temperatura, fluidoterapia subcutánea/intravenosa y analgesia",
+        "Manejo de golpes de calor, fracturas o cuadros respiratorios agudos",
+      ],
+      vetTip:
+        "Si un conejo o cobayo deja de comer por más de 8 a 12 horas, requiere atención veterinaria urgente.",
+    },
+    petshop: {
+      id: "petshop",
+      label: "Pet Shop",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-teal-100 text-teal-800",
+      title: "Heno, Alimento Extruido y Cuidado para Pequeños Mamíferos",
+      subtitle: "Insumos nutricionales y antiparasitarios formulados para su especie.",
+      includes: [
+        "Alimento balanceado extruido y suplementos de Vitamina C para cobayos",
+        "Antiparasitarios externos seguros contra ácaros de piel y oídos",
+        "Sustratos absorbentes libres de polvo y accesorios de desgaste dental",
+      ],
+      vetTip:
+        "El 80% de la dieta diaria de un conejo o cobayo debe ser heno fresco para desgastar sus muelas.",
+    },
+  },
+  "Aves y Exóticos": {
+    chequeo: {
+      id: "chequeo",
+      label: "Chequeo / Vacunas",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-emerald-100 text-emerald-800",
+      title: "Medicina Aviar y de Mascotas No Convencionales",
+      subtitle:
+        "Evaluación clínica para periquitos, agapornis, ninfas, loros, tortugas y reptiles.",
+      includes: [
+        "Examen físico completo: plumaje, pico, quilla pectoral, sacos aéreos y cloaca",
+        "Control coproparasitológico y desparasitación dosificada por gramo de peso",
+        "Asesoría en fotoperiodo, temperatura, humedad y nutrición específica",
+      ],
+      vetTip:
+        "Las aves ocultan signos de enfermedad; si notas plumaje erizado o duerme en el fondo de la jaula, tráela pronto.",
+    },
+    grooming: {
+      id: "grooming",
+      label: "Baño & Corte",
+      intakeService: "Baño / Grooming",
+      badgeColor: "bg-amber-100 text-amber-800",
+      title: "Recorte Técnico de Uñas, Pico y Plumaje de Vuelo",
+      subtitle: "Procedimiento seguro con sujeción especializada libre de estrés.",
+      includes: [
+        "Corte preciso de uñas afiladas para evitar enganches en perchas",
+        "Limado o corrección estética de sobrecrecimiento leve de pico",
+        "Recorte selectivo y simétrico de plumas primarias de vuelo (a solicitud)",
+      ],
+      vetTip:
+        "Un recorte mal hecho de plumas puede provocar caídas bruscas; déjalo siempre en manos especializadas.",
+    },
+    imagenes: {
+      id: "imagenes",
+      label: "Ecografía / Rayos X",
+      intakeService: "Ecografía / Rayos X",
+      badgeColor: "bg-sky-100 text-sky-800",
+      title: "Radiología y Diagnóstico por Imágenes en Aves y Reptiles",
+      subtitle: "Evaluación interna precisa sin procedimientos invasivos.",
+      includes: [
+        "Radiografía de cuerpo entero para detectar retención de huevos o metales",
+        "Evaluación respiratoria de sacos aéreos, pulmones y densidad ósea",
+        "Ecografía celómica en reptiles y aves de mediano/gran porte",
+      ],
+      vetTip:
+        "En hembras que pujan sin lograr poner huevo, una radiografía inmediata guía el tratamiento seguro.",
+    },
+    urgencia: {
+      id: "urgencia",
+      label: "Urgencia 24h",
+      intakeService: "Urgencia 24h",
+      badgeColor: "bg-rose-100 text-rose-800",
+      title: "Emergencias 24h para Aves y Animales Exóticos",
+      subtitle: "Soporte crítico inmediato con oxigenoterapia y control térmico.",
+      includes: [
+        "Estabilización ante dificultad respiratoria, traumatismos o hemorragias de pluma",
+        "Atención de retención de huevos y cuadros digestivos agudos",
+        "Ambiente calefaccionado y oxigenación controlada",
+      ],
+      vetTip:
+        "Traslada a tu ave en una caja ventilada, tibia y a media luz para reducir el estrés durante el viaje.",
+    },
+    petshop: {
+      id: "petshop",
+      label: "Pet Shop",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-teal-100 text-teal-800",
+      title: "Nutrición Especializada, Calcio y Suplementos",
+      subtitle: "Productos formulados para aves ornamentales y reptiles.",
+      includes: [
+        "Alimentos extruidos balanceados para psitácidas (loros, ninfas, agapornis)",
+        "Suplementos de calcio, vitamina D3 y electrolitos de recuperación",
+        "Antiparasitarios aviares seguros contra ácaros de pluma y tráquea",
+      ],
+      vetTip:
+        "Evita dietas basadas únicamente en semillas de girasol; predisponen a hígado graso en aves.",
     },
   },
 };
@@ -430,15 +588,15 @@ export function VetClinicPage() {
   // Hero rotativo cada 4 segundos
   const [heroIndex, setHeroIndex] = useState<number>(0);
 
-  // Triaje interactivo (Perro vs Gato + Burbujas de necesidad)
-  const [selectedSpecies, setSelectedSpecies] = useState<PetSpecies>("Perro");
+  // Triaje interactivo (4 categorías de mascotas + Burbujas de necesidad)
+  const [selectedSpecies, setSelectedSpecies] = useState<PetSpecies>("Perros");
   const [selectedNeed, setSelectedNeed] = useState<NeedId>("chequeo");
 
   // Agendador rápido en 3 pasos conectado a WhatsApp
   const [bookingStep, setBookingStep] = useState<number>(1);
   const [bookingService, setBookingService] =
     useState<string>("Consulta Médica");
-  const [bookingPet, setBookingPet] = useState<string>("Perro");
+  const [bookingPet, setBookingPet] = useState<BookingPetOption>("Perro");
   const [bookingShift, setBookingShift] = useState<string>("Mañana");
   const [ownerName, setOwnerName] = useState<string>("");
   const [petName, setPetName] = useState<string>("");
@@ -462,28 +620,43 @@ export function VetClinicPage() {
     }
   };
 
+  const mapSpeciesToBookingPet = (species: PetSpecies): BookingPetOption => {
+    switch (species) {
+      case "Perros":
+        return "Perro";
+      case "Gatos":
+        return "Gato";
+      case "Conejos y Roedores":
+      case "Aves y Exóticos":
+        return "Conejo / Ave";
+    }
+  };
+
   const handleReserveFromTriage = (
     species: PetSpecies,
     intakeService: string
   ): void => {
-    setBookingPet(species);
+    setBookingPet(mapSpeciesToBookingPet(species));
     setBookingService(intakeService);
     setBookingStep(2);
     scrollToSection("agendador");
   };
 
   const buildWhatsAppBookingText = (): string => {
-    const tutor = ownerName.trim() || "Tutor";
-    const pet = petName.trim() || "Mi engreído";
+    const tutor = ownerName.trim() || "Dueño / Tutor";
+    const petLabel = petName.trim()
+      ? `${bookingPet} (Nombre: ${petName.trim()})`
+      : bookingPet;
+
     return [
-      "¡Hola Clínica Veterinaria San Marcos! Quisiera agendar una cita:",
+      "¡Hola Clínica Veterinaria San Marcos! Quisiera reservar una atención:",
       "",
-      `• Servicio: ${bookingService}`,
-      `• Mascota: ${bookingPet} (${pet})`,
-      `• Horario preferido: ${bookingShift}`,
-      `• Nombre del tutor: ${tutor}`,
+      `• Servicio elegido: ${bookingService}`,
+      `• Tipo de mascota: ${petLabel}`,
+      `• Turno preferido: ${bookingShift}`,
+      `• Nombre del dueño: ${tutor}`,
       "",
-      "Quedo atento a su confirmación. ¡Muchas gracias!",
+      "Quedo atento a su confirmación de horario. ¡Muchas gracias!",
     ].join("\n");
   };
 
@@ -504,6 +677,19 @@ export function VetClinicPage() {
         );
       case "petshop":
         return <ShoppingBag className={cls} />;
+    }
+  };
+
+  const getSpeciesBadgeText = (species: PetSpecies): string => {
+    switch (species) {
+      case "Perros":
+        return "🐶 Atención para Perros";
+      case "Gatos":
+        return "🐱 Atención para Gatos";
+      case "Conejos y Roedores":
+        return "🐰 Conejos y Roedores";
+      case "Aves y Exóticos":
+        return "🦜 Aves y Exóticos";
     }
   };
 
@@ -619,31 +805,30 @@ export function VetClinicPage() {
         </div>
       </header>
 
-      {/* 2. PORTADA (HERO) A PANTALLA COMPLETA CON IMÁGENES ROTATIVAS DE MASCOTAS EN EL FONDO */}
+      {/* 2. PORTADA (HERO) CON FOTOS ROTATIVAS NÍTIDAS A TODO COLOR EN LA MITAD DERECHA */}
       <section
         id="inicio"
-        className="relative min-h-[88vh] flex items-center overflow-hidden bg-white border-b border-slate-100"
+        className="relative min-h-[88vh] flex items-center overflow-hidden bg-slate-900 border-b border-slate-100"
       >
-        {/* 4 fotografías reales de perros y gatos rotando cada 4 segundos en todo el fondo */}
+        {/* 4 fotografías reales rotando cada 4 segundos con nitidez y color vivo */}
         {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
           <img
             key={slide.url}
             src={slide.url}
             alt={slide.alt}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+            className={`absolute inset-0 w-full h-full object-cover object-right md:object-center transition-opacity duration-1000 ${
               index === heroIndex ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
 
-        {/* Degradado cálido lateral para lectura nítida */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 sm:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-transparent to-white/40" />
+        {/* Degradado suave en móvil (bg-white/80) y direccional en escritorio (from-white/95 via-white/75 to-transparent) */}
+        <div className="absolute inset-0 bg-white/80 md:bg-transparent md:bg-gradient-to-r md:from-white/95 md:via-white/75 md:to-transparent" />
 
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24 w-full">
-          <div className="max-w-2xl">
+          <div className="max-w-xl lg:max-w-2xl">
             {/* Píldora flotante de trayectoria */}
-            <div className="animate-float-slow inline-flex items-center gap-2.5 bg-emerald-50/95 backdrop-blur-sm border border-emerald-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 shadow-sm mb-6">
+            <div className="animate-float-slow inline-flex items-center gap-2.5 bg-white/95 backdrop-blur-sm border border-emerald-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 shadow-sm mb-6">
               <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
               <span>Fundada en 1996 · {HERO_SLIDES[heroIndex].tag}</span>
             </div>
@@ -653,10 +838,10 @@ export function VetClinicPage() {
               <span className="text-emerald-600">tu engreído.</span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-xl text-slate-700 leading-relaxed font-medium max-w-xl">
-              Atención veterinaria cálida, diagnóstico por ecografía y rayos X,
-              grooming profesional y urgencias las 24 horas en San Juan de
-              Miraflores.
+            <p className="mt-6 text-base sm:text-xl text-slate-800 leading-relaxed font-medium max-w-xl">
+              Atención veterinaria integral para perros, gatos, conejos, aves y
+              exóticos. Diagnóstico por ecografía y rayos X, grooming y
+              urgencias las 24 horas en San Juan de Miraflores.
             </p>
 
             {/* Píldoras flotantes de horarios reales */}
@@ -705,10 +890,10 @@ export function VetClinicPage() {
                   type="button"
                   onClick={() => setHeroIndex(index)}
                   aria-label={`Ver fotografía ${index + 1}`}
-                  className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
+                  className={`h-2.5 rounded-full transition-all duration-500 cursor-pointer shadow-sm ${
                     index === heroIndex
                       ? "w-10 bg-emerald-600"
-                      : "w-2.5 bg-slate-300 hover:bg-emerald-400"
+                      : "w-2.5 bg-slate-400/70 hover:bg-emerald-500"
                   }`}
                 />
               ))}
@@ -717,38 +902,50 @@ export function VetClinicPage() {
         </div>
       </section>
 
-      {/* 3. SECCIÓN 1: TRIAJE INTERACTIVO DE MASCOTAS (PERRO VS. GATO) */}
+      {/* 3. SECCIÓN 1: TRIAJE INTERACTIVO PARA TODO TIPO DE MASCOTAS (4 ESPECIES) */}
       <section id="triaje" className="py-20 lg:py-28 bg-[#FAF9F6]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
               <PawPrint className="w-3.5 h-3.5" />
-              Asistente Interactivo
+              Atención Multiespecie
             </span>
             <h2 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               Triaje Interactivo de Mascotas
             </h2>
             <p className="mt-3 text-slate-600 text-base sm:text-lg">
-              Elige a tu engreído y toca lo que necesita hoy para ver qué
-              incluye nuestra atención y reservar en un clic.
+              Atendemos con dedicación a todo tipo de engreídos. Elige su
+              especie y toca el servicio que necesitas hoy.
             </p>
           </div>
 
-          {/* Paso A: Botones circulares grandes Perro vs Gato */}
-          <div className="mt-10 flex items-center justify-center gap-6 sm:gap-10">
+          {/* Paso A: 4 opciones circulares con foto e ícono claro */}
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 max-w-4xl mx-auto">
             {(
               [
                 {
-                  species: "Perro" as PetSpecies,
+                  species: "Perros" as PetSpecies,
                   emoji: "🐶",
-                  label: "Perro",
+                  label: "Perros",
                   img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80",
                 },
                 {
-                  species: "Gato" as PetSpecies,
+                  species: "Gatos" as PetSpecies,
                   emoji: "🐱",
-                  label: "Gato",
+                  label: "Gatos",
                   img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80",
+                },
+                {
+                  species: "Conejos y Roedores" as PetSpecies,
+                  emoji: "🐰",
+                  label: "Conejos y Roedores",
+                  img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=400&q=80",
+                },
+                {
+                  species: "Aves y Exóticos" as PetSpecies,
+                  emoji: "🦜",
+                  label: "Aves y Exóticos",
+                  img: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=400&q=80",
                 },
               ] as const
             ).map((item) => {
@@ -761,10 +958,10 @@ export function VetClinicPage() {
                   className="group flex flex-col items-center gap-3 cursor-pointer focus:outline-none"
                 >
                   <div
-                    className={`relative h-28 w-28 sm:h-36 sm:w-36 rounded-full p-1.5 transition-all duration-300 ${
+                    className={`relative h-24 w-24 sm:h-32 sm:w-32 rounded-full p-1.5 transition-all duration-300 ${
                       isSelected
                         ? "bg-gradient-to-tr from-emerald-500 to-teal-400 scale-105 shadow-xl shadow-emerald-500/25"
-                        : "bg-slate-200 hover:bg-emerald-300 opacity-80 hover:opacity-100"
+                        : "bg-slate-200 hover:bg-emerald-300 opacity-85 hover:opacity-100"
                     }`}
                   >
                     <img
@@ -772,12 +969,12 @@ export function VetClinicPage() {
                       alt={item.label}
                       className="w-full h-full object-cover rounded-full border-4 border-white"
                     />
-                    <span className="absolute -bottom-1 -right-1 h-10 w-10 rounded-full bg-white shadow-md flex items-center justify-center text-xl">
+                    <span className="absolute -bottom-1 -right-1 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white shadow-md flex items-center justify-center text-lg sm:text-xl">
                       {item.emoji}
                     </span>
                   </div>
                   <span
-                    className={`px-5 py-1.5 rounded-full text-sm font-extrabold transition-colors ${
+                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-center transition-colors ${
                       isSelected
                         ? "bg-emerald-600 text-white"
                         : "bg-white text-slate-700 border border-slate-200"
@@ -815,7 +1012,7 @@ export function VetClinicPage() {
             })}
           </div>
 
-          {/* Paso C: Tarjeta flotante orgánica con detalle y botón directo */}
+          {/* Paso C: Tarjeta flotante orgánica adaptada a la especie y servicio */}
           <div
             key={`${selectedSpecies}-${selectedNeed}`}
             className="animate-fade-scale mt-10 bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-900/5 p-7 sm:p-12"
@@ -826,7 +1023,7 @@ export function VetClinicPage() {
                   <span
                     className={`px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${activeTriageDetail.badgeColor}`}
                   >
-                    {selectedSpecies === "Perro" ? "🐶 Atención Canina" : "🐱 Atención Felina"}
+                    {getSpeciesBadgeText(selectedSpecies)}
                   </span>
                   <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
                     {activeTriageDetail.label}
@@ -884,7 +1081,7 @@ export function VetClinicPage() {
 
                   <a
                     href={waLink(
-                      `Hola Clínica Veterinaria San Marcos, tengo un ${selectedSpecies} y deseo consultar sobre: ${activeTriageDetail.title}.`
+                      `Hola Clínica Veterinaria San Marcos, tengo una consulta para ${selectedSpecies} sobre: ${activeTriageDetail.title}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -901,7 +1098,10 @@ export function VetClinicPage() {
       </section>
 
       {/* SECCIÓN 2: NÚMEROS VIVOS EN BURBUJAS ORGÁNICAS (CONTADORES ANIMADOS) */}
-      <section id="trayectoria" className="py-16 lg:py-24 bg-white border-y border-slate-100">
+      <section
+        id="trayectoria"
+        className="py-16 lg:py-24 bg-white border-y border-slate-100"
+      >
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
@@ -972,7 +1172,6 @@ export function VetClinicPage() {
                 key={person.name}
                 className="group bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
               >
-                {/* Avatar circular grande con anillo de color y espacio reservado para foto real */}
                 <div
                   className={`relative h-32 w-32 rounded-full ring-4 ${person.ringClass} ring-offset-4 ring-offset-white ${person.bgClass} flex flex-col items-center justify-center transition-transform duration-300 group-hover:scale-105`}
                 >
@@ -1126,7 +1325,7 @@ export function VetClinicPage() {
                 </div>
               )}
 
-              {/* PASO 2: MASCOTA Y HORARIO */}
+              {/* PASO 2: MASCOTA (SINCRONIZADO CON LAS 4 ESPECIES) Y HORARIO */}
               {bookingStep === 2 && (
                 <div className="mt-7">
                   <p className="text-sm font-extrabold text-slate-900">
@@ -1137,26 +1336,39 @@ export function VetClinicPage() {
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">
                       ¿Quién nos visita?
                     </span>
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {[
-                        { label: "Perro", emoji: "🐶" },
-                        { label: "Gato", emoji: "🐱" },
-                        { label: "Otro", emoji: "🐾" },
-                      ].map((pet) => {
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {(
+                        [
+                          { label: "Perro" as BookingPetOption, emoji: "🐶" },
+                          { label: "Gato" as BookingPetOption, emoji: "🐱" },
+                          {
+                            label: "Conejo / Ave" as BookingPetOption,
+                            emoji: "🐰",
+                          },
+                          {
+                            label: "Otra mascota" as BookingPetOption,
+                            emoji: "🦜",
+                          },
+                        ] as const
+                      ).map((pet) => {
                         const active = bookingPet === pet.label;
                         return (
                           <button
                             key={pet.label}
                             type="button"
                             onClick={() => setBookingPet(pet.label)}
-                            className={`py-3 px-3 rounded-2xl border text-center font-bold text-sm transition-all cursor-pointer ${
+                            className={`py-3 px-2.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                               active
                                 ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
                                 : "bg-[#FAF9F6] text-slate-800 border-slate-200 hover:border-emerald-300"
                             }`}
                           >
-                            <span className="block text-lg">{pet.emoji}</span>
-                            <span>{pet.label}</span>
+                            <span className="block text-lg mb-0.5">
+                              {pet.emoji}
+                            </span>
+                            <span className="leading-tight block">
+                              {pet.label}
+                            </span>
                           </button>
                         );
                       })}
@@ -1227,7 +1439,7 @@ export function VetClinicPage() {
                         htmlFor="tutor-name-input"
                         className="block text-xs font-bold text-slate-600 mb-1"
                       >
-                        Tu nombre
+                        Nombre del dueño
                       </label>
                       <input
                         id="tutor-name-input"
@@ -1246,7 +1458,7 @@ export function VetClinicPage() {
                         htmlFor="pet-name-input"
                         className="block text-xs font-bold text-slate-600 mb-1"
                       >
-                        Nombre de tu engreído
+                        Nombre de tu engreído (opcional)
                       </label>
                       <input
                         id="pet-name-input"
@@ -1255,7 +1467,7 @@ export function VetClinicPage() {
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                           setPetName(e.target.value)
                         }
-                        placeholder="Ej. Max / Michi"
+                        placeholder="Ej. Max / Michi / Copito"
                         className="w-full rounded-2xl bg-[#FAF9F6] border border-slate-200 focus:border-emerald-500 focus:outline-none px-4 py-3 text-sm text-slate-900"
                       />
                     </div>
@@ -1289,7 +1501,7 @@ export function VetClinicPage() {
                       className="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-7 py-4 rounded-full text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      Enviar reserva por WhatsApp
+                      Reservar por WhatsApp
                     </a>
                   </div>
                 </div>
@@ -1395,7 +1607,7 @@ export function VetClinicPage() {
             <p>
               Diseñado por{" "}
               <a
-                href="https://cuatroweb.com/"
+                href="https://cuatroweb.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-emerald-600 underline hover:text-emerald-700"
