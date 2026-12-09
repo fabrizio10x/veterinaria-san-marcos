@@ -3,10 +3,12 @@ import {
   Activity,
   ArrowRight,
   ArrowUpRight,
+  Building2,
   Calendar,
   Check,
   ChevronRight,
   Clock,
+  Gift,
   Heart,
   Mail,
   MapPin,
@@ -34,6 +36,22 @@ type PetSpecies = "Perros" | "Gatos" | "Conejos y Roedores" | "Aves y Exóticos"
 type BookingPetOption = "Perro" | "Gato" | "Conejo / Ave" | "Otra mascota";
 
 type NeedId = "chequeo" | "grooming" | "imagenes" | "urgencia" | "petshop";
+
+type BranchId = "san-juan" | "miguel-iglesias" | "pamplona";
+
+interface ClinicBranch {
+  id: BranchId;
+  shortName: string;
+  fullName: string;
+  badge: string;
+  is24h: boolean;
+  hasFreeConsult: boolean;
+  address: string;
+  reference: string;
+  phoneDisplay: string;
+  waNumber: string;
+  mapQuery: string;
+}
 
 interface NeedDetail {
   id: NeedId;
@@ -66,26 +84,64 @@ interface BubbleCounterProps {
   duration?: number;
 }
 
-const WA = "51922943844";
+const WA_MAIN = "51922943844";
 
 const RAPPI_URL =
   "https://www.rappi.com.pe/tiendas/41082-clnicaveterinariasanmarcos-mt-nc";
 
-const ADDRESS = "Av. San Juan 581, San Juan de Miraflores, Lima, Perú";
+const CLINIC_BRANCHES: ClinicBranch[] = [
+  {
+    id: "san-juan",
+    shortName: "Sede Principal San Juan 981 (24h)",
+    fullName: "Sede Principal · Atención 24 Horas",
+    badge: "Atención 24 Horas",
+    is24h: true,
+    hasFreeConsult: false,
+    address: "Av. San Juan 981, San Juan de Miraflores, Lima, Perú",
+    reference: "Frente a Rústica",
+    phoneDisplay: "+51 922 943 844",
+    waNumber: "51922943844",
+    mapQuery: "Av. San Juan 981, San Juan de Miraflores, Lima, Perú",
+  },
+  {
+    id: "miguel-iglesias",
+    shortName: "Sede Miguel Iglesias (Consulta Gratis)",
+    fullName: "Sede Miguel Iglesias",
+    badge: "✨ Consulta Veterinaria Gratis",
+    is24h: false,
+    hasFreeConsult: true,
+    address: "Av. Miguel Iglesias 608, San Juan de Miraflores, Lima, Perú",
+    reference: "San Juan de Miraflores",
+    phoneDisplay: "906 529 012",
+    waNumber: "51906529012",
+    mapQuery: "Av. Miguel Iglesias 608, San Juan de Miraflores, Lima, Perú",
+  },
+  {
+    id: "pamplona",
+    shortName: "Sede Pamplona (Consulta Gratis)",
+    fullName: "Sede Pamplona · Paradero 13",
+    badge: "✨ Consulta Veterinaria Gratis",
+    is24h: false,
+    hasFreeConsult: true,
+    address: "Av. San Juan, Paradero 13 (Pamplona), San Juan de Miraflores, Lima",
+    reference: "Paradero 13 · Pamplona",
+    phoneDisplay: "908 738 226",
+    waNumber: "51908738226",
+    mapQuery: "Av. San Juan Paradero 13 Pamplona, San Juan de Miraflores, Lima",
+  },
+];
 
-const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  ADDRESS
-)}`;
+const MAIN_ADDRESS = "Av. San Juan 981, San Juan de Miraflores, Lima, Perú";
 
 const GOOGLE_MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(
-  ADDRESS
+  MAIN_ADDRESS
 )}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
 const HERO_SLIDES: HeroSlide[] = [
   {
     url: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=2200&q=85",
     alt: "Perro feliz y saludable a todo color",
-    tag: "30+ años cuidando a tu engreído",
+    tag: "Casi 40 años de experiencia salvando vidas",
   },
   {
     url: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=85",
@@ -100,7 +156,7 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     url: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=2200&q=85",
     alt: "Mascotas felices disfrutando de bienestar y vitalidad",
-    tag: "Diagnóstico por Ecografía, Rayos X y Urgencias 24h",
+    tag: "3 Sedes en SJM · Urgencias 24h y Consulta Gratis",
   },
 ];
 
@@ -112,7 +168,8 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       intakeService: "Consulta Médica",
       badgeColor: "bg-emerald-100 text-emerald-800",
       title: "Consulta Canina Integral y Vacunación",
-      subtitle: "Prevención personalizada según su raza, edad y estilo de vida.",
+      subtitle:
+        "¡Aprovecha Consulta Veterinaria Gratis en sedes Miguel Iglesias y Pamplona!",
       includes: [
         "Evaluación clínica completa: corazón, pulmones, piel, oídos y peso",
         "Calendario de vacunas (Séxtuple, Rabia, Bordetella) y desparasitación",
@@ -142,7 +199,7 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       intakeService: "Ecografía / Rayos X",
       badgeColor: "bg-sky-100 text-sky-800",
       title: "Diagnóstico por Imágenes Canino de Alta Nitidez",
-      subtitle: "Resultados rápidos en nuestra propia sede para decisiones oportunas.",
+      subtitle: "Resultados rápidos en nuestras sedes para decisiones oportunas.",
       includes: [
         "Ecografía abdominal completa y seguimiento gestacional",
         "Radiografía digital de columna, cadera, extremidades y tórax",
@@ -156,15 +213,15 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       label: "Urgencia 24h",
       intakeService: "Urgencia 24h",
       badgeColor: "bg-rose-100 text-rose-800",
-      title: "Atención Canina de Emergencias 24/7",
-      subtitle: "Respuesta clínica inmediata los 365 días del año.",
+      title: "Atención Canina de Emergencias 24/7 · Sede San Juan 981",
+      subtitle: "Respuesta clínica inmediata los 365 días del año frente a Rústica.",
       includes: [
         "Triaje prioritario ante intoxicaciones, atropellos o traumatismos",
         "Fluidoterapia intravenosa, oxigenoterapia y control del dolor",
         "Soporte diagnóstico inmediato con ecografía y radiografía",
       ],
       vetTip:
-        "Si ingirió algo tóxico o tiene dificultad para respirar, acude de inmediato o avísanos en camino.",
+        "Si ingirió algo tóxico o tiene dificultad para respirar, acude de inmediato a Av. San Juan 981 (24h).",
     },
     petshop: {
       id: "petshop",
@@ -190,7 +247,8 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       intakeService: "Consulta Médica",
       badgeColor: "bg-emerald-100 text-emerald-800",
       title: "Medicina Felina Especializada y Vacunación",
-      subtitle: "Atención delicada y respetuosa con la naturaleza de tu gato.",
+      subtitle:
+        "¡Aprovecha Consulta Veterinaria Gratis en sedes Miguel Iglesias y Pamplona!",
       includes: [
         "Manejo sin estrés con baja manipulación y ambiente tranquilo",
         "Vacunación Triple Felina, Leucemia, Rabia y control antiparasitario",
@@ -234,7 +292,7 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       label: "Urgencia 24h",
       intakeService: "Urgencia 24h",
       badgeColor: "bg-rose-100 text-rose-800",
-      title: "Emergencias Felinas 24 Horas",
+      title: "Emergencias Felinas 24 Horas · Sede San Juan 981",
       subtitle: "Atención crítica inmediata para obstrucciones, caídas o crisis.",
       includes: [
         "Atención urgente de obstrucción uretral felina y cuadros respiratorios",
@@ -434,8 +492,8 @@ const CLINICAL_TEAM: TeamPerson[] = [
   {
     initials: "MV",
     name: "Médico Veterinario Fundador",
-    role: "Dirección Médica · +30 años de experiencia",
-    detail: "Fundador en 1996 · Medicina Clínica y Cirugía",
+    role: "Dirección Médica · Casi 40 años de experiencia",
+    detail: "Trayectoria salvando vidas · Medicina Clínica y Cirugía",
     ringClass: "ring-emerald-500",
     bgClass: "bg-emerald-50 text-emerald-800",
     badgeText: "Dirección Médica",
@@ -599,8 +657,10 @@ export function VetClinicPage() {
   const [selectedSpecies, setSelectedSpecies] = useState<PetSpecies>("Perros");
   const [selectedNeed, setSelectedNeed] = useState<NeedId>("chequeo");
 
-  // Agendador rápido en 3 pasos conectado a WhatsApp
+  // Agendador rápido en 3 pasos conectado a WhatsApp y sede elegida
   const [bookingStep, setBookingStep] = useState<number>(1);
+  const [selectedBranchId, setSelectedBranchId] =
+    useState<BranchId>("miguel-iglesias");
   const [bookingService, setBookingService] =
     useState<string>("Consulta Médica");
   const [bookingPet, setBookingPet] = useState<BookingPetOption>("Perro");
@@ -617,8 +677,13 @@ export function VetClinicPage() {
     };
   }, []);
 
-  const waLink = (msg: string): string =>
-    `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  const waLink = (msg: string, phoneNumber: string = WA_MAIN): string =>
+    `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
+
+  const mapsSearchUrl = (query: string): string =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      query
+    )}`;
 
   const scrollToSection = (id: string): void => {
     const el = document.getElementById(id);
@@ -645,9 +710,24 @@ export function VetClinicPage() {
   ): void => {
     setBookingPet(mapSpeciesToBookingPet(species));
     setBookingService(intakeService);
+    if (intakeService === "Urgencia 24h") {
+      setSelectedBranchId("san-juan");
+      setBookingShift("Inmediato");
+    }
+    setBookingStep(1);
+    scrollToSection("agendador");
+  };
+
+  const handleQuickFreeConsult = (branchId: BranchId): void => {
+    setSelectedBranchId(branchId);
+    setBookingService("Consulta Médica");
     setBookingStep(2);
     scrollToSection("agendador");
   };
+
+  const currentBranch: ClinicBranch =
+    CLINIC_BRANCHES.find((b: ClinicBranch) => b.id === selectedBranchId) ||
+    CLINIC_BRANCHES[0];
 
   const buildWhatsAppBookingText = (): string => {
     const tutor = ownerName.trim() || "Dueño / Tutor";
@@ -658,6 +738,7 @@ export function VetClinicPage() {
     return [
       "¡Hola Clínica Veterinaria San Marcos! Quisiera reservar una atención:",
       "",
+      `• Sede elegida: ${currentBranch.shortName}`,
       `• Servicio elegido: ${bookingService}`,
       `• Tipo de mascota: ${petLabel}`,
       `• Turno preferido: ${bookingShift}`,
@@ -757,7 +838,7 @@ export function VetClinicPage() {
                 Clínica Veterinaria San Marcos
               </span>
               <span className="text-[11px] font-semibold text-emerald-700 tracking-wide">
-                Desde 1996 · San Juan de Miraflores
+                Casi 40 años · 3 Sedes en San Juan de Miraflores
               </span>
             </div>
           </a>
@@ -796,7 +877,7 @@ export function VetClinicPage() {
               onClick={() => scrollToSection("ubicacion")}
               className="hover:text-emerald-600 transition-colors cursor-pointer"
             >
-              Ubicación
+              3 Sedes
             </button>
           </nav>
 
@@ -814,7 +895,8 @@ export function VetClinicPage() {
 
             <a
               href={waLink(
-                "¡URGENCIA VETERINARIA 24H! Necesito atención inmediata en Clínica Veterinaria San Marcos."
+                "¡URGENCIA VETERINARIA 24H! Necesito atención inmediata en la Sede Principal Av. San Juan 981 (Frente a Rústica).",
+                WA_MAIN
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -827,12 +909,11 @@ export function VetClinicPage() {
         </div>
       </header>
 
-      {/* 2. PORTADA (HERO) CON FOTOS ROTATIVAS NÍTIDAS A TODO COLOR EN LA MITAD DERECHA */}
+      {/* 2. PORTADA (HERO) CON FOTOS ROTATIVAS NÍTIDAS A TODO COLOR Y PROMO CONSULTA GRATIS */}
       <section
         id="inicio"
         className="relative min-h-[88vh] flex items-center overflow-hidden bg-slate-900 border-b border-slate-100"
       >
-        {/* 4 fotografías reales rotando cada 4 segundos con nitidez y color vivo */}
         {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
           <img
             key={slide.url}
@@ -844,43 +925,51 @@ export function VetClinicPage() {
           />
         ))}
 
-        {/* Degradado suave en móvil (bg-white/80) y direccional en escritorio (from-white/95 via-white/75 to-transparent) */}
+        {/* Degradado suave en móvil y direccional en escritorio */}
         <div className="absolute inset-0 bg-white/80 md:bg-transparent md:bg-gradient-to-r md:from-white/95 md:via-white/75 md:to-transparent" />
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24 w-full">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-22 w-full">
           <div className="max-w-xl lg:max-w-2xl">
-            {/* Píldora flotante de trayectoria */}
-            <div className="animate-float-slow inline-flex items-center gap-2.5 bg-white/95 backdrop-blur-sm border border-emerald-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 shadow-sm mb-6">
-              <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-              <span>Fundada en 1996 · {HERO_SLIDES[heroIndex].tag}</span>
+            {/* Banner / Badge destacado de Promoción Consulta Veterinaria Gratis */}
+            <div className="animate-float-slow inline-flex flex-wrap items-center gap-2 bg-gradient-to-r from-amber-100 via-amber-50 to-emerald-50 backdrop-blur-sm border border-amber-300/80 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold text-amber-950 shadow-md mb-5">
+              <span>
+                ✨ Consulta Veterinaria Gratis en sedes Miguel Iglesias y Pamplona
+              </span>
+              <button
+                type="button"
+                onClick={() => handleQuickFreeConsult("miguel-iglesias")}
+                className="underline text-emerald-700 hover:text-emerald-900 ml-1 cursor-pointer"
+              >
+                Reservar →
+              </button>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-slate-900 leading-[1.06]">
-              Más de 30 años cuidando la salud de{" "}
-              <span className="text-emerald-600">tu engreído.</span>
+            <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-extrabold tracking-tight text-slate-900 leading-[1.06]">
+              Casi 40 años de experiencia{" "}
+              <span className="text-emerald-600">salvando vidas.</span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-xl text-slate-800 leading-relaxed font-medium max-w-xl">
+            <p className="mt-5 text-base sm:text-xl text-slate-800 leading-relaxed font-medium max-w-xl">
               Atención veterinaria integral para perros, gatos, conejos, aves y
-              exóticos. Diagnóstico por ecografía y rayos X, grooming y
-              urgencias las 24 horas en San Juan de Miraflores.
+              exóticos. Contamos con 3 sedes en San Juan de Miraflores y
+              atención de emergencias las 24 horas.
             </p>
 
-            {/* Píldoras flotantes de horarios reales */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 shadow-sm">
-                <Clock className="w-4 h-4 text-emerald-600" />
-                <span>Lun–Sáb 8:30am–8pm</span>
+            {/* Píldoras flotantes de sedes y horarios */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-rose-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-rose-700 shadow-sm">
+                <ShieldAlert className="w-4 h-4 text-rose-500" />
+                <span>Sede Principal Av. San Juan 981 · 24 Horas</span>
               </div>
 
-              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 shadow-sm">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <span>Dom y feriados 9am–4pm</span>
+              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-800 shadow-sm">
+                <Clock className="w-4 h-4 text-emerald-600" />
+                <span>Lun–Sáb 8:30am–8pm · Dom 9am–4pm</span>
               </div>
             </div>
 
             {/* Botones píldora (rounded-full) */}
-            <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <button
                 type="button"
                 onClick={() => scrollToSection("agendador")}
@@ -893,7 +982,8 @@ export function VetClinicPage() {
 
               <a
                 href={waLink(
-                  "¡EMERGENCIA 24H! Necesito atención veterinaria inmediata en Clínica Veterinaria San Marcos."
+                  "¡EMERGENCIA 24H! Necesito atención veterinaria inmediata en Av. San Juan 981 (Frente a Rústica).",
+                  WA_MAIN
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -905,7 +995,7 @@ export function VetClinicPage() {
             </div>
 
             {/* Indicadores interactivos discretos del carrusel */}
-            <div className="mt-10 flex items-center gap-2.5">
+            <div className="mt-9 flex items-center gap-2.5">
               {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
                 <button
                   key={slide.url}
@@ -1136,7 +1226,8 @@ export function VetClinicPage() {
 
                   <a
                     href={waLink(
-                      `Hola Clínica Veterinaria San Marcos, tengo una consulta para ${selectedSpecies} sobre: ${activeTriageDetail.title}.`
+                      `Hola Clínica Veterinaria San Marcos, tengo una consulta para ${selectedSpecies} sobre: ${activeTriageDetail.title}.`,
+                      WA_MAIN
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1152,7 +1243,7 @@ export function VetClinicPage() {
         </div>
       </section>
 
-      {/* SECCIÓN 2: NÚMEROS VIVOS EN BURBUJAS ORGÁNICAS (CONTADORES ANIMADOS) */}
+      {/* SECCIÓN 2: NÚMEROS VIVOS EN BURBUJAS ORGÁNICAS (CONTADORES ANIMADOS: CASI 40 AÑOS) */}
       <section
         id="trayectoria"
         className="py-16 lg:py-24 bg-white border-y border-slate-100"
@@ -1163,17 +1254,17 @@ export function VetClinicPage() {
               Confianza que trasciende generaciones
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Respaldo real en cada consulta
+              Casi 40 años de experiencia salvando vidas
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-center">
             {/* Burbuja 1: Menta suave */}
             <BubbleCounter
-              end={30}
+              end={39}
               suffix="+"
-              title="Años de experiencia"
-              subtitle="Fundada en 1996 en San Juan de Miraflores cuidando familias y mascotas."
+              title="Casi 40 años salvando vidas"
+              subtitle="Décadas de trayectoria médica veterinaria en San Juan de Miraflores."
               bubbleStyle="bg-emerald-50/90 border border-emerald-200/70 rounded-[2.75rem] rounded-tl-[4rem]"
               accentColor="text-emerald-600"
               duration={1500}
@@ -1184,7 +1275,7 @@ export function VetClinicPage() {
               end={24}
               suffix="/7"
               title="Atención de emergencias"
-              subtitle="Equipo médico listo para estabilización y urgencias las 24 horas."
+              subtitle="Sede Principal Av. San Juan 981 (Frente a Rústica) abierta las 24 horas."
               bubbleStyle="bg-rose-50/90 border border-rose-200/70 rounded-[2.75rem] rounded-br-[4rem]"
               accentColor="text-rose-500"
               duration={1300}
@@ -1192,13 +1283,12 @@ export function VetClinicPage() {
 
             {/* Burbuja 3: Arena cálida */}
             <BubbleCounter
-              end={100}
-              suffix="%"
-              title="Vocación y equipamiento propio"
-              subtitle="Ecografía, rayos X, farmacia y grooming en un mismo lugar."
+              end={3}
+              title="Sedes en San Juan de Miraflores"
+              subtitle="San Juan 981 (24h), Miguel Iglesias 608 y Pamplona Paradero 13."
               bubbleStyle="bg-amber-50/90 border border-amber-200/70 rounded-[2.75rem] rounded-tr-[4rem]"
               accentColor="text-amber-600"
-              duration={1600}
+              duration={1200}
             />
           </div>
         </div>
@@ -1300,7 +1390,7 @@ export function VetClinicPage() {
         </div>
       </section>
 
-      {/* SECCIÓN 4: AGENDADOR RÁPIDO EN 3 PASOS + MAPA REAL DE SAN JUAN DE MIRAFLORES */}
+      {/* SECCIÓN 4: AGENDADOR RÁPIDO EN 3 PASOS (CON SELECCIÓN DE SEDE) + MAPA DE AV. SAN JUAN 981 */}
       <section
         id="agendador"
         className="py-20 lg:py-28 bg-gradient-to-b from-emerald-50/70 to-white border-t border-emerald-100"
@@ -1309,15 +1399,23 @@ export function VetClinicPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Agendador Rápido en 3 Pasos */}
             <div className="lg:col-span-6 bg-white rounded-[2.5rem] border border-emerald-100 shadow-2xl shadow-emerald-950/5 p-7 sm:p-10">
-              <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
-                <Calendar className="w-3.5 h-3.5" />
-                Reserva por WhatsApp
-              </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                  <Calendar className="w-3.5 h-3.5" />
+                  Reserva por WhatsApp
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 px-3 py-1 rounded-full text-xs font-extrabold">
+                  <Gift className="w-3.5 h-3.5 text-amber-600" />
+                  ✨ Consulta Gratis en Miguel Iglesias y Pamplona
+                </span>
+              </div>
+
               <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                 Agendador Rápido en 3 Pasos
               </h2>
               <p className="mt-2 text-sm sm:text-base text-slate-600">
-                Arma tu cita en segundos y envíala directo a nuestro WhatsApp.
+                Elige tu sede en San Juan de Miraflores y envía tu cita directo
+                al WhatsApp correspondiente.
               </p>
 
               {/* Indicador de pasos en píldoras */}
@@ -1332,46 +1430,96 @@ export function VetClinicPage() {
                 ))}
               </div>
 
-              {/* PASO 1: SERVICIO */}
+              {/* PASO 1: SEDE Y SERVICIO */}
               {bookingStep === 1 && (
                 <div className="mt-7">
                   <p className="text-sm font-extrabold text-slate-900">
-                    Paso 1 de 3 · ¿Qué servicio necesitas?
+                    Paso 1 de 3 · Elige la sede y el servicio
                   </p>
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      "Consulta Médica",
-                      "Baño / Grooming",
-                      "Ecografía / Rayos X",
-                      "Urgencia 24h",
-                    ].map((srv: string) => {
-                      const active = bookingService === srv;
-                      const isUrg = srv === "Urgencia 24h";
+
+                  {/* Selector de las 3 Sedes Oficiales */}
+                  <div className="mt-3.5 space-y-2.5">
+                    {CLINIC_BRANCHES.map((branch: ClinicBranch) => {
+                      const active = selectedBranchId === branch.id;
                       return (
                         <button
-                          key={srv}
+                          key={branch.id}
                           type="button"
-                          onClick={() => setBookingService(srv)}
-                          className={`p-4 rounded-2xl border text-left font-bold text-sm flex items-center justify-between transition-all cursor-pointer ${
+                          onClick={() => setSelectedBranchId(branch.id)}
+                          className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                             active
-                              ? isUrg
-                                ? "bg-rose-500 text-white border-rose-500 shadow-md"
-                                : "bg-emerald-600 text-white border-emerald-600 shadow-md"
+                              ? "bg-emerald-600 text-white border-emerald-600 shadow-md"
                               : "bg-[#FAF9F6] hover:bg-emerald-50 text-slate-800 border-slate-200"
                           }`}
                         >
-                          <span>{srv}</span>
-                          {active && <Check className="w-4 h-4 stroke-[3]" />}
+                          <div>
+                            <p className="font-extrabold text-xs sm:text-sm">
+                              {branch.shortName}
+                            </p>
+                            <p
+                              className={`text-[11px] mt-0.5 ${
+                                active ? "text-emerald-100" : "text-slate-500"
+                              }`}
+                            >
+                              {branch.address}
+                            </p>
+                          </div>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${
+                              active
+                                ? "bg-white text-emerald-800"
+                                : branch.is24h
+                                ? "bg-rose-100 text-rose-700"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {branch.is24h ? "24h" : "Consulta Gratis"}
+                          </span>
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Tipo de Servicio */}
+                  <div className="mt-5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">
+                      ¿Qué servicio necesitas?
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {[
+                        "Consulta Médica",
+                        "Baño / Grooming",
+                        "Ecografía / Rayos X",
+                        "Urgencia 24h",
+                      ].map((srv: string) => {
+                        const active = bookingService === srv;
+                        const isUrg = srv === "Urgencia 24h";
+                        return (
+                          <button
+                            key={srv}
+                            type="button"
+                            onClick={() => setBookingService(srv)}
+                            className={`p-3.5 rounded-2xl border text-left font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
+                              active
+                                ? isUrg
+                                  ? "bg-rose-500 text-white border-rose-500 shadow-sm"
+                                  : "bg-slate-900 text-white border-slate-900 shadow-sm"
+                                : "bg-[#FAF9F6] hover:bg-emerald-50 text-slate-800 border-slate-200"
+                            }`}
+                          >
+                            <span>{srv}</span>
+                            {active && <Check className="w-4 h-4 stroke-[3]" />}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div className="mt-7 flex justify-end">
                     <button
                       type="button"
                       onClick={() => setBookingStep(2)}
-                      className="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-7 py-3.5 rounded-full text-sm font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-7 py-3.5 rounded-full text-sm font-bold transition-colors cursor-pointer"
                     >
                       Siguiente
                       <ChevronRight className="w-4 h-4" />
@@ -1380,11 +1528,14 @@ export function VetClinicPage() {
                 </div>
               )}
 
-              {/* PASO 2: MASCOTA (SINCRONIZADO CON LAS 4 ESPECIES) Y HORARIO */}
+              {/* PASO 2: MASCOTA Y HORARIO */}
               {bookingStep === 2 && (
                 <div className="mt-7">
                   <p className="text-sm font-extrabold text-slate-900">
                     Paso 2 de 3 · Mascota y horario preferido
+                  </p>
+                  <p className="text-xs text-emerald-700 font-semibold mt-1">
+                    {currentBranch.shortName} · {bookingService}
                   </p>
 
                   <div className="mt-4">
@@ -1481,7 +1632,7 @@ export function VetClinicPage() {
                 </div>
               )}
 
-              {/* PASO 3: NOMBRE Y ENVÍO A WHATSAPP */}
+              {/* PASO 3: NOMBRE Y ENVÍO AL WHATSAPP DE LA SEDE SELECCIONADA */}
               {bookingStep === 3 && (
                 <div className="mt-7">
                   <p className="text-sm font-extrabold text-slate-900">
@@ -1528,16 +1679,22 @@ export function VetClinicPage() {
                     </div>
                   </div>
 
-                  <div className="mt-5 bg-emerald-50/80 rounded-2xl p-4 text-xs text-emerald-950 flex flex-wrap gap-3 justify-between">
-                    <span>
-                      <strong>Servicio:</strong> {bookingService}
-                    </span>
-                    <span>
-                      <strong>Mascota:</strong> {bookingPet}
-                    </span>
-                    <span>
-                      <strong>Turno:</strong> {bookingShift}
-                    </span>
+                  <div className="mt-5 bg-emerald-50/80 rounded-2xl p-4 text-xs text-emerald-950 space-y-1.5">
+                    <p>
+                      <strong>Sede:</strong> {currentBranch.shortName} (WhatsApp:{" "}
+                      {currentBranch.phoneDisplay})
+                    </p>
+                    <div className="flex flex-wrap gap-3 justify-between pt-1">
+                      <span>
+                        <strong>Servicio:</strong> {bookingService}
+                      </span>
+                      <span>
+                        <strong>Mascota:</strong> {bookingPet}
+                      </span>
+                      <span>
+                        <strong>Turno:</strong> {bookingShift}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1550,7 +1707,10 @@ export function VetClinicPage() {
                     </button>
 
                     <a
-                      href={waLink(buildWhatsAppBookingText())}
+                      href={waLink(
+                        buildWhatsAppBookingText(),
+                        currentBranch.waNumber
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-7 py-4 rounded-full text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all"
@@ -1563,26 +1723,26 @@ export function VetClinicPage() {
               )}
             </div>
 
-            {/* Mapa Real Interactivo de San Juan de Miraflores */}
+            {/* Mapa Principal Av. San Juan 981 (Frente a Rústica) */}
             <div
               id="ubicacion"
               className="lg:col-span-6 bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-950/5 p-7 sm:p-10"
             >
-              <span className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 bg-rose-100 text-rose-800 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
                 <MapPin className="w-3.5 h-3.5" />
-                San Juan de Miraflores
+                Sede Principal 24h · SJM
               </span>
               <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Encuéntranos fácilmente
+                Av. San Juan 981 – SJM
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">
-                {ADDRESS}
+              <p className="mt-1.5 text-sm sm:text-base text-slate-600 font-medium">
+                Referencia: Frente a Rústica · Atención 24 Horas
               </p>
 
-              {/* Iframe funcional de Google Maps */}
+              {/* Iframe funcional de Google Maps apuntando a Av. San Juan 981 */}
               <div className="mt-6 w-full h-64 sm:h-72 rounded-[1.75rem] overflow-hidden border border-slate-200 bg-slate-100">
                 <iframe
-                  title="Mapa Clínica Veterinaria San Marcos - Av. San Juan 581, San Juan de Miraflores"
+                  title="Mapa Sede Principal Clínica Veterinaria San Marcos - Av. San Juan 981, San Juan de Miraflores"
                   src={GOOGLE_MAPS_EMBED}
                   className="w-full h-full border-0"
                   loading="lazy"
@@ -1593,13 +1753,13 @@ export function VetClinicPage() {
               <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="text-xs sm:text-sm text-slate-600">
                   <p className="font-bold text-slate-900">
-                    Central y WhatsApp: +51 922 943 844
+                    Central 24h y WhatsApp: +51 922 943 844
                   </p>
                   <p>clivetsanmarcos@gmail.com</p>
                 </div>
 
                 <a
-                  href={GOOGLE_MAPS_LINK}
+                  href={mapsSearchUrl(MAIN_ADDRESS)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold transition-colors shrink-0"
@@ -1608,6 +1768,85 @@ export function VetClinicPage() {
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* Tarjetas limpias de las 3 Sedes Oficiales en San Juan de Miraflores */}
+          <div className="mt-14">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                <Building2 className="w-3.5 h-3.5" />
+                Nuestras 3 Sedes Oficiales
+              </span>
+              <h3 className="mt-2.5 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Siempre cerca de ti en San Juan de Miraflores
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CLINIC_BRANCHES.map((branch: ClinicBranch) => (
+                <article
+                  key={branch.id}
+                  className="bg-white rounded-[2.25rem] p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`px-3.5 py-1 rounded-full text-xs font-extrabold ${
+                          branch.is24h
+                            ? "bg-rose-100 text-rose-700"
+                            : "bg-amber-100 text-amber-900"
+                        }`}
+                      >
+                        {branch.badge}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 text-xl font-extrabold text-slate-900">
+                      {branch.fullName}
+                    </h4>
+
+                    <p className="mt-2 text-sm text-slate-700 font-medium flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{branch.address}</span>
+                    </p>
+
+                    <p className="mt-1.5 text-xs text-slate-500 pl-6">
+                      Ref.: {branch.reference}
+                    </p>
+
+                    <p className="mt-3 text-sm font-bold text-slate-900 flex items-center gap-2">
+                      <PhoneCall className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>WhatsApp: {branch.phoneDisplay}</span>
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col gap-2.5">
+                    <a
+                      href={mapsSearchUrl(branch.mapQuery)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-5 py-3 rounded-full text-xs font-bold transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Cómo llegar en Google Maps
+                    </a>
+
+                    <a
+                      href={waLink(
+                        `Hola Clínica Veterinaria San Marcos (${branch.shortName}), deseo solicitar atención para mi mascota.`,
+                        branch.waNumber
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-5 py-3 rounded-full text-xs font-bold transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                      WhatsApp de esta sede
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -1627,14 +1866,17 @@ export function VetClinicPage() {
                 <p className="font-extrabold text-slate-900 text-base">
                   Clínica Veterinaria San Marcos
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">{ADDRESS}</p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Sede Principal 24h: Av. San Juan 981 (Frente a Rústica) · SJM
+                </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-slate-600">
               <a
                 href={waLink(
-                  "Hola Clínica Veterinaria San Marcos, deseo comunicarme con ustedes."
+                  "Hola Clínica Veterinaria San Marcos, deseo comunicarme con ustedes.",
+                  WA_MAIN
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1667,7 +1909,7 @@ export function VetClinicPage() {
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
             <p>
               © {new Date().getFullYear()} Clínica Veterinaria San Marcos.
-              Fundada en 1996.
+              Casi 40 años salvando vidas.
             </p>
             <p>
               Diseñado por{" "}
@@ -1687,7 +1929,8 @@ export function VetClinicPage() {
       {/* BOTÓN FLOTANTE PÍLDORA DE WHATSAPP */}
       <a
         href={waLink(
-          "Hola Clínica Veterinaria San Marcos, deseo agendar una consulta para mi mascota."
+          "Hola Clínica Veterinaria San Marcos, deseo agendar una consulta para mi mascota.",
+          WA_MAIN
         )}
         target="_blank"
         rel="noopener noreferrer"
