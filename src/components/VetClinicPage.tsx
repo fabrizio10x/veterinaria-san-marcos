@@ -68,6 +68,9 @@ interface BubbleCounterProps {
 
 const WA = "51922943844";
 
+const RAPPI_URL =
+  "https://www.rappi.com.pe/tiendas/41082-clnicaveterinariasanmarcos-mt-nc";
+
 const ADDRESS = "Av. San Juan 581, San Juan de Miraflores, Lima, Perú";
 
 const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -167,16 +170,17 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       id: "petshop",
       label: "Pet Shop",
       intakeService: "Consulta Médica",
-      badgeColor: "bg-teal-100 text-teal-800",
-      title: "Nutrición Medicada y Farmacia para Perros",
-      subtitle: "Alimentos super premium y productos con respaldo veterinario.",
+      badgeColor: "bg-orange-100 text-orange-800",
+      title: "Pet Shop Canino con Delivery Inmediato vía Rappi",
+      subtitle:
+        "Alimento medicado y comercial (Canbo, Pro Plan), antipulgas y accesorios.",
       includes: [
-        "Dietas medicadas (renal, gastrointestinal, hipoalergénica, articular)",
-        "Antipulgas orales y tópicos originales de larga duración",
-        "Snacks dentales, pecheras ergonómicas y juguetes resistentes",
+        "Alimento medicado y comercial de líneas líderes: Canbo, Pro Plan y más",
+        "Antipulgas orales y tópicos originales: Nexgard, Proteggo y pipetas",
+        "Accesorios, higiene dental y delivery inmediato directo a tu puerta vía Rappi",
       ],
       vetTip:
-        "Te ayudamos a calcular la ración diaria exacta según el peso ideal de tu perro.",
+        "Pide su alimento Canbo o Pro Plan y antipulgas Nexgard o Proteggo desde nuestra tienda oficial en Rappi.",
     },
   },
   Gatos: {
@@ -244,16 +248,17 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       id: "petshop",
       label: "Pet Shop",
       intakeService: "Consulta Médica",
-      badgeColor: "bg-teal-100 text-teal-800",
-      title: "Nutrición Urinaria, Arenas y Farmacia Felina",
-      subtitle: "Todo lo necesario para el bienestar interior de tu gato.",
+      badgeColor: "bg-orange-100 text-orange-800",
+      title: "Pet Shop Felino con Delivery Inmediato vía Rappi",
+      subtitle:
+        "Alimento medicado y comercial (Canbo, Pro Plan), antipulgas y accesorios.",
       includes: [
-        "Alimentos medicados urinarios, gastrointestinales y control de peso",
-        "Pipetas antipulgas y desparasitantes seguros exclusivamente para gatos",
-        "Arenas aglomerantes, rascadores y feromonas ambientales",
+        "Alimento medicado urinario y comercial para gatos: Canbo y Pro Plan",
+        "Antipulgas y desparasitantes felinos originales (líneas Nexgard / Proteggo)",
+        "Arenas, accesorios y envío rápido hasta tu domicilio por Rappi",
       ],
       vetTip:
-        "Nunca apliques antipulgas de perro en un gato; consúltanos la dosis exacta según su peso.",
+        "Nunca apliques antipulgas de perro en un gato; encuentra los productos adecuados para felinos en nuestra tienda Rappi.",
     },
   },
   "Conejos y Roedores": {
@@ -323,13 +328,14 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       id: "petshop",
       label: "Pet Shop",
       intakeService: "Consulta Médica",
-      badgeColor: "bg-teal-100 text-teal-800",
-      title: "Heno, Alimento Extruido y Cuidado para Pequeños Mamíferos",
-      subtitle: "Insumos nutricionales y antiparasitarios formulados para su especie.",
+      badgeColor: "bg-orange-100 text-orange-800",
+      title: "Pet Shop y Accesorios con Delivery Inmediato vía Rappi",
+      subtitle:
+        "Alimentos especializados, antiparasitarios y accesorios con entrega rápida.",
       includes: [
-        "Alimento balanceado extruido y suplementos de Vitamina C para cobayos",
-        "Antiparasitarios externos seguros contra ácaros de piel y oídos",
-        "Sustratos absorbentes libres de polvo y accesorios de desgaste dental",
+        "Alimento balanceado, heno y suplementos nutricionales seleccionados",
+        "Protección antiparasitaria segura y productos de higiene sin estrés",
+        "Accesorios y pedidos con delivery inmediato a través de nuestra tienda en Rappi",
       ],
       vetTip:
         "El 80% de la dieta diaria de un conejo o cobayo debe ser heno fresco para desgastar sus muelas.",
@@ -401,13 +407,14 @@ const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
       id: "petshop",
       label: "Pet Shop",
       intakeService: "Consulta Médica",
-      badgeColor: "bg-teal-100 text-teal-800",
-      title: "Nutrición Especializada, Calcio y Suplementos",
-      subtitle: "Productos formulados para aves ornamentales y reptiles.",
+      badgeColor: "bg-orange-100 text-orange-800",
+      title: "Pet Shop y Suplementos con Delivery Inmediato vía Rappi",
+      subtitle:
+        "Nutrición especializada, calcio, vitaminas y accesorios con envío rápido.",
       includes: [
-        "Alimentos extruidos balanceados para psitácidas (loros, ninfas, agapornis)",
-        "Suplementos de calcio, vitamina D3 y electrolitos de recuperación",
-        "Antiparasitarios aviares seguros contra ácaros de pluma y tráquea",
+        "Alimentos extruidos, suplementos de calcio, vitamina D3 y electrolitos",
+        "Antiparasitarios y productos de higiene seguros para especies exóticas",
+        "Accesorios y compras con delivery inmediato desde nuestra tienda oficial en Rappi",
       ],
       vetTip:
         "Evita dietas basadas únicamente en semillas de girasol; predisponen a hígado graso en aves.",
@@ -676,7 +683,11 @@ export function VetClinicPage() {
           />
         );
       case "petshop":
-        return <ShoppingBag className={cls} />;
+        return (
+          <ShoppingBag
+            className={active ? "w-5 h-5 text-white" : "w-5 h-5 text-orange-500"}
+          />
+        );
     }
   };
 
@@ -725,7 +736,7 @@ export function VetClinicPage() {
         }
       `}</style>
 
-      {/* 1. BARRA SUPERIOR (HEADER) 100% BLANCA PARA SU LOGO ORIGINAL */}
+      {/* 1. BARRA SUPERIOR (HEADER) 100% BLANCA PARA SU LOGO ORIGINAL + PET SHOP / RAPPI */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <a
@@ -751,7 +762,7 @@ export function VetClinicPage() {
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <nav className="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-700">
             <button
               type="button"
               onClick={() => scrollToSection("triaje")}
@@ -790,6 +801,17 @@ export function VetClinicPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <a
+              href={RAPPI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all"
+            >
+              <ShoppingBag className="w-4 h-4 text-orange-600" />
+              <span className="hidden sm:inline">Pet Shop / Rappi</span>
+              <span className="sm:hidden">Rappi</span>
+            </a>
+
             <a
               href={waLink(
                 "¡URGENCIA VETERINARIA 24H! Necesito atención inmediata en Clínica Veterinaria San Marcos."
@@ -992,6 +1014,7 @@ export function VetClinicPage() {
             {NEED_OPTIONS.map((need) => {
               const active = selectedNeed === need.id;
               const isUrgency = need.id === "urgencia";
+              const isPetShop = need.id === "petshop";
               return (
                 <button
                   key={need.id}
@@ -1001,6 +1024,8 @@ export function VetClinicPage() {
                     active
                       ? isUrgency
                         ? "bg-rose-500 text-white scale-105 shadow-lg shadow-rose-500/25"
+                        : isPetShop
+                        ? "bg-orange-500 text-white scale-105 shadow-lg shadow-orange-500/25"
                         : "bg-emerald-600 text-white scale-105 shadow-lg shadow-emerald-600/25"
                       : "bg-white hover:bg-emerald-50 text-slate-800 border border-slate-200"
                   }`}
@@ -1028,13 +1053,24 @@ export function VetClinicPage() {
                   <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
                     {activeTriageDetail.label}
                   </span>
+                  {selectedNeed === "petshop" && (
+                    <span className="px-4 py-1.5 rounded-full text-xs font-extrabold bg-orange-500 text-white">
+                      Delivery en Rappi
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                   {activeTriageDetail.title}
                 </h3>
 
-                <p className="mt-2 text-base sm:text-lg text-emerald-700 font-semibold">
+                <p
+                  className={`mt-2 text-base sm:text-lg font-semibold ${
+                    selectedNeed === "petshop"
+                      ? "text-orange-600"
+                      : "text-emerald-700"
+                  }`}
+                >
                   {activeTriageDetail.subtitle}
                 </p>
 
@@ -1044,7 +1080,13 @@ export function VetClinicPage() {
                       key={point}
                       className="flex items-start gap-3 text-sm sm:text-base text-slate-700"
                     >
-                      <span className="mt-0.5 h-6 w-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                      <span
+                        className={`mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 ${
+                          selectedNeed === "petshop"
+                            ? "bg-orange-100 text-orange-700"
+                            : "bg-emerald-100 text-emerald-700"
+                        }`}
+                      >
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </span>
                       <span>{point}</span>
@@ -1065,19 +1107,32 @@ export function VetClinicPage() {
                 </div>
 
                 <div className="mt-8 space-y-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleReserveFromTriage(
-                        selectedSpecies,
-                        activeTriageDetail.intakeService
-                      )
-                    }
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 rounded-full text-sm font-bold shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
-                  >
-                    Reservar este servicio
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  {selectedNeed === "petshop" ? (
+                    <a
+                      href={RAPPI_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-orange-500 hover:bg-orange-600 text-white px-6 py-4 rounded-full text-sm font-bold shadow-lg shadow-orange-500/25 transition-all"
+                    >
+                      <ShoppingBag className="w-4 h-4" />
+                      Comprar en Tienda Rappi
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleReserveFromTriage(
+                          selectedSpecies,
+                          activeTriageDetail.intakeService
+                        )
+                      }
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 rounded-full text-sm font-bold shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
+                    >
+                      Reservar este servicio
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
 
                   <a
                     href={waLink(
@@ -1558,7 +1613,7 @@ export function VetClinicPage() {
         </div>
       </section>
 
-      {/* 4. PIE DE PÁGINA (FOOTER) CON CRÉDITO Y ENLACE A CUATROWEB */}
+      {/* 4. PIE DE PÁGINA (FOOTER) CON TIENDA ONLINE EN RAPPI Y ENLACE A CUATROWEB */}
       <footer className="bg-white border-t border-slate-200 py-12">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-100">
@@ -1595,6 +1650,16 @@ export function VetClinicPage() {
               >
                 <Mail className="w-4 h-4 text-emerald-600" />
                 clivetsanmarcos@gmail.com
+              </a>
+              <span className="text-slate-300">|</span>
+              <a
+                href={RAPPI_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-orange-600 hover:text-orange-700 transition-colors"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                Tienda Online en Rappi
               </a>
             </div>
           </div>
