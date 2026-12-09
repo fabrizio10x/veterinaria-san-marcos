@@ -3,15 +3,15 @@ import {
   Activity,
   ArrowRight,
   ArrowUpRight,
-  Award,
   Calendar,
   Check,
   ChevronRight,
   Clock,
-  HeartPulse,
+  Heart,
   Mail,
   MapPin,
   MessageCircle,
+  PawPrint,
   PhoneCall,
   Radio,
   Scissors,
@@ -19,49 +19,49 @@ import {
   ShoppingBag,
   Sparkles,
   Stethoscope,
-  User,
-  Users,
+  Sun,
+  Sunset,
+  Zap,
 } from "lucide-react";
 
 interface HeroSlide {
   url: string;
   alt: string;
-  badge: string;
+  tag: string;
 }
 
-interface SpecialtyItem {
-  id: string;
-  number: string;
-  title: string;
+type PetSpecies = "Perro" | "Gato";
+
+type NeedId = "chequeo" | "grooming" | "imagenes" | "urgencia" | "petshop";
+
+interface NeedDetail {
+  id: NeedId;
+  label: string;
   intakeService: string;
-  tagline: string;
-  description: string;
+  badgeColor: string;
+  title: string;
+  subtitle: string;
   includes: string[];
-  recommendation: string;
-  imageUrl: string;
-  imageAlt: string;
-  iconName:
-    | "stethoscope"
-    | "scissors"
-    | "emergency"
-    | "ultrasound"
-    | "xray"
-    | "petshop";
+  vetTip: string;
 }
 
-interface TeamMember {
+interface TeamPerson {
   initials: string;
   name: string;
   role: string;
-  credential: string;
-  area: "veterinario" | "grooming" | "administrativo";
+  detail: string;
+  ringClass: string;
+  bgClass: string;
+  badgeText: string;
 }
 
-interface AnimatedCounterProps {
+interface BubbleCounterProps {
   end: number;
   suffix?: string;
-  label: string;
-  sublabel: string;
+  title: string;
+  subtitle: string;
+  bubbleStyle: string;
+  accentColor: string;
   duration?: number;
 }
 
@@ -79,233 +79,292 @@ const GOOGLE_MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    url: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1800&q=85",
-    alt: "Médico veterinario examinando con dedicación a un perro en consulta clínica",
-    badge: "Atención Clínica Integral · Desde 1996",
+    url: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=2200&q=85",
+    alt: "Perro feliz y saludable en ambiente luminoso",
+    tag: "30+ años cuidando a tu engreído",
   },
   {
-    url: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=1800&q=85",
-    alt: "Cuidado veterinario especializado para perros y gatos en consultorio moderno",
-    badge: "Medicina de Animales Menores y Felinos",
+    url: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=85",
+    alt: "Gato curioso y tranquilo recibiendo atención veterinaria",
+    tag: "Medicina Felina y Animales Menores",
   },
   {
-    url: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1800&q=85",
-    alt: "Mascota saludable recibiendo chequeo preventivo de bienestar",
-    badge: "Diagnóstico por Imágenes & Urgencias 24h",
+    url: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=2200&q=85",
+    alt: "Perros alegres disfrutando de bienestar y vitalidad",
+    tag: "Chequeo Preventivo, Grooming y Pet Shop",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=2200&q=85",
+    alt: "Gato saludable en entorno cálido y seguro",
+    tag: "Diagnóstico por Ecografía, Rayos X y Urgencias 24h",
   },
 ];
 
-const MARQUEE_ITEMS: string[] = [
-  "MEDICINA VETERINARIA",
-  "EMERGENCIAS 24H",
-  "ECOGRAFÍA Y RAYOS X",
-  "BAÑOS Y GROOMING",
-  "PET SHOP",
-  "SAN JUAN DE MIRAFLORES",
+const TRIAGE_DATA: Record<PetSpecies, Record<NeedId, NeedDetail>> = {
+  Perro: {
+    chequeo: {
+      id: "chequeo",
+      label: "Chequeo / Vacunas",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-emerald-100 text-emerald-800",
+      title: "Consulta Canina Integral y Vacunación",
+      subtitle: "Prevención personalizada según su raza, edad y estilo de vida.",
+      includes: [
+        "Evaluación clínica completa: corazón, pulmones, piel, oídos y peso",
+        "Calendario de vacunas (Séxtuple, Rabia, Bordetella) y desparasitación",
+        "Control geriátrico y asesoría nutricional personalizada",
+      ],
+      vetTip:
+        "Trae su cartilla de vacunación anterior para actualizar su esquema sin repetir dosis.",
+    },
+    grooming: {
+      id: "grooming",
+      label: "Baño & Corte",
+      intakeService: "Baño / Grooming",
+      badgeColor: "bg-amber-100 text-amber-800",
+      title: "Spa Canino, Baño Medicado y Corte de Raza",
+      subtitle: "Estética dermatológica con manejo paciente y sin estrés.",
+      includes: [
+        "Baño con agua temperada y dermocosmética hipoalergénica o medicada",
+        "Corte de raza a tijera/máquina, rebaje higiénico y desenredado",
+        "Limpieza de oídos, corte de uñas y despeje de almohadillas",
+      ],
+      vetTip:
+        "Un baño cada 3 a 4 semanas mantiene su barrera cutánea protegida contra alergias y pulgas.",
+    },
+    imagenes: {
+      id: "imagenes",
+      label: "Ecografía / Rayos X",
+      intakeService: "Ecografía / Rayos X",
+      badgeColor: "bg-sky-100 text-sky-800",
+      title: "Diagnóstico por Imágenes Canino de Alta Nitidez",
+      subtitle: "Resultados rápidos en nuestra propia sede para decisiones oportunas.",
+      includes: [
+        "Ecografía abdominal completa y seguimiento gestacional",
+        "Radiografía digital de columna, cadera, extremidades y tórax",
+        "Informe médico detallado para tratamiento inmediato",
+      ],
+      vetTip:
+        "Para ecografías abdominales programadas se recomienda 8 horas de ayuno sólido.",
+    },
+    urgencia: {
+      id: "urgencia",
+      label: "Urgencia 24h",
+      intakeService: "Urgencia 24h",
+      badgeColor: "bg-rose-100 text-rose-800",
+      title: "Atención Canina de Emergencias 24/7",
+      subtitle: "Respuesta clínica inmediata los 365 días del año.",
+      includes: [
+        "Triaje prioritario ante intoxicaciones, atropellos o traumatismos",
+        "Fluidoterapia intravenosa, oxigenoterapia y control del dolor",
+        "Soporte diagnóstico inmediato con ecografía y radiografía",
+      ],
+      vetTip:
+        "Si ingirió algo tóxico o tiene dificultad para respirar, acude de inmediato o avísanos en camino.",
+    },
+    petshop: {
+      id: "petshop",
+      label: "Pet Shop",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-teal-100 text-teal-800",
+      title: "Nutrición Medicada y Farmacia para Perros",
+      subtitle: "Alimentos super premium y productos con respaldo veterinario.",
+      includes: [
+        "Dietas medicadas (renal, gastrointestinal, hipoalergénica, articular)",
+        "Antipulgas orales y tópicos originales de larga duración",
+        "Snacks dentales, pecheras ergonómicas y juguetes resistentes",
+      ],
+      vetTip:
+        "Te ayudamos a calcular la ración diaria exacta según el peso ideal de tu perro.",
+    },
+  },
+  Gato: {
+    chequeo: {
+      id: "chequeo",
+      label: "Chequeo / Vacunas",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-emerald-100 text-emerald-800",
+      title: "Medicina Felina Especializada y Vacunación",
+      subtitle: "Atención delicada y respetuosa con la naturaleza de tu gato.",
+      includes: [
+        "Manejo cat-friendly con baja manipulación y ambiente tranquilo",
+        "Vacunación Triple Felina, Leucemia, Rabia y control antiparasitario",
+        "Descarte preventivo renal, urinario y dental en gatos adultos",
+      ],
+      vetTip:
+        "Trasládalo siempre en transportadora rígida cubierta con una manta con su olor familiar.",
+    },
+    grooming: {
+      id: "grooming",
+      label: "Baño & Corte",
+      intakeService: "Baño / Grooming",
+      badgeColor: "bg-amber-100 text-amber-800",
+      title: "Grooming Felino Delicado y Deslanado",
+      subtitle: "Cuidado especializado de pelaje corto y largo sin traumas.",
+      includes: [
+        "Cepillado profundo y deslanado para reducir bolas de pelo",
+        "Baño seco o con agua tibia usando productos seguros para felinos",
+        "Corte de puntas de uñas y limpieza delicada de ojos y oídos",
+      ],
+      vetTip:
+        "El cepillado profesional periódico evita nudos dolorosos en razas de pelo largo.",
+    },
+    imagenes: {
+      id: "imagenes",
+      label: "Ecografía / Rayos X",
+      intakeService: "Ecografía / Rayos X",
+      badgeColor: "bg-sky-100 text-sky-800",
+      title: "Ecografía y Radiología Felina de Precisión",
+      subtitle: "Evaluación no invasiva de vías urinarias, abdomen y tórax.",
+      includes: [
+        "Ecografía renal, vesical y abdominal de alta resolución",
+        "Radiografía torácica y ortopédica de baja exposición",
+        "Diagnóstico oportuno sin necesidad de traslados externos",
+      ],
+      vetTip:
+        "En gatos con dificultad al orinar, una ecografía rápida permite actuar a tiempo.",
+    },
+    urgencia: {
+      id: "urgencia",
+      label: "Urgencia 24h",
+      intakeService: "Urgencia 24h",
+      badgeColor: "bg-rose-100 text-rose-800",
+      title: "Emergencias Felinas 24 Horas",
+      subtitle: "Atención crítica inmediata para obstrucciones, caídas o crisis.",
+      includes: [
+        "Atención urgente de obstrucción uretral felina y cuadros respiratorios",
+        "Estabilización por caídas de altura o intoxicación con plantas/fármacos",
+        "Monitoreo continuo en ambiente silencioso",
+      ],
+      vetTip:
+        "Si tu gato entra muchas veces al arenero sin poder orinar, es una urgencia médica inmediata.",
+    },
+    petshop: {
+      id: "petshop",
+      label: "Pet Shop",
+      intakeService: "Consulta Médica",
+      badgeColor: "bg-teal-100 text-teal-800",
+      title: "Nutrición Urinaria, Arenas y Farmacia Felina",
+      subtitle: "Todo lo necesario para el bienestar interior de tu gato.",
+      includes: [
+        "Alimentos medicados urinarios, gastrointestinales y control de peso",
+        "Pipetas antipulgas y desparasitantes seguros exclusivamente para gatos",
+        "Arenas aglomerantes, rascadores y feromonas ambientales",
+      ],
+      vetTip:
+        "Nunca apliques antipulgas de perro en un gato; consúltanos la dosis exacta según su peso.",
+    },
+  },
+};
+
+const NEED_OPTIONS: { id: NeedId; label: string }[] = [
+  { id: "chequeo", label: "Chequeo / Vacunas" },
+  { id: "grooming", label: "Baño & Corte" },
+  { id: "imagenes", label: "Ecografía / Rayos X" },
+  { id: "urgencia", label: "Urgencia 24h" },
+  { id: "petshop", label: "Pet Shop" },
 ];
 
-const SPECIALTIES: SpecialtyItem[] = [
+const CLINICAL_TEAM: TeamPerson[] = [
   {
-    id: "veterinaria",
-    number: "01",
-    title: "Veterinaria General y Felina",
-    intakeService: "Consulta Médica",
-    tagline: "Diagnóstico clínico preciso y medicina preventiva personalizada.",
-    description:
-      "Evaluación integral para perros y gatos con protocolos diferenciados de manejo amigable, vacunación, desparasitación y control geriátrico.",
-    includes: [
-      "Examen físico completo, control de signos vitales y peso",
-      "Esquemas de vacunación y desparasitación interna/externa",
-      "Manejo clínico especializado en medicina felina y preventiva",
-    ],
-    recommendation:
-      "Recomendado cada 6 meses para chequeo preventivo o ante cualquier cambio de apetito y ánimo.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Consulta médica veterinaria general y felina",
-    iconName: "stethoscope",
+    initials: "MV",
+    name: "Médico Veterinario Fundador",
+    role: "Dirección Médica · +30 años de experiencia",
+    detail: "Fundador en 1996 · Medicina Clínica y Cirugía",
+    ringClass: "ring-emerald-500",
+    bgClass: "bg-emerald-50 text-emerald-800",
+    badgeText: "Dirección Médica",
   },
-  {
-    id: "grooming",
-    number: "02",
-    title: "Baños y Grooming",
-    intakeService: "Baño / Grooming",
-    tagline: "Estética dermatológica, corte de raza y bienestar sin estrés.",
-    description:
-      "Nuestros especialistas en corte y estilo emplean dermocosmética veterinaria adecuada al tipo de manto y piel de cada engreído.",
-    includes: [
-      "Baño medicado, hidratante o antipulgas con agua temperada",
-      "Corte estético según estándar de raza o rebaje higiénico",
-      "Limpieza de oídos, corte de uñas y despeje plantar",
-    ],
-    recommendation:
-      "Ideal cada 3 a 4 semanas para mantener la piel sana, libre de nudos y ectoparásitos.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Sesión profesional de baño y grooming canino",
-    iconName: "scissors",
-  },
-  {
-    id: "emergencias",
-    number: "03",
-    title: "Emergencias 24h",
-    intakeService: "Urgencia 24h",
-    tagline: "Atención médica inmediata los 365 días del año.",
-    description:
-      "Equipo médico preparado para estabilización de urgencias, intoxicaciones, traumatismos, cuadros digestivos agudos y soporte crítico continuo.",
-    includes: [
-      "Triaje inmediato y estabilización hemodinámica de urgencia",
-      "Fluidoterapia, oxigenoterapia y control del dolor agudo",
-      "Apoyo diagnóstico inmediato con ecografía y radiografía",
-    ],
-    recommendation:
-      "Acuda de inmediato o escríbanos por WhatsApp si presenta vómitos persistentes, dificultad respiratoria o trauma.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Atención veterinaria de emergencias las 24 horas",
-    iconName: "emergency",
-  },
-  {
-    id: "ecografia",
-    number: "04",
-    title: "Ecografía",
-    intakeService: "Ecografía / Rayos X",
-    tagline: "Evaluación de tejidos blandos en tiempo real y sin dolor.",
-    description:
-      "Estudio ecográfico abdominal, gestacional y de urgencia para detectar alteraciones orgánicas de forma rápida y no invasiva.",
-    includes: [
-      "Ecografía abdominal completa (hígado, riñones, bazo, vejiga)",
-      "Diagnóstico y seguimiento de gestación y viabilidad fetal",
-      "Informe ecográfico detallado para el médico tratante",
-    ],
-    recommendation:
-      "Se sugiere ayuno sólido previo de 8 horas para estudios abdominales programados (salvo emergencias).",
-    imageUrl:
-      "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Equipamiento de diagnóstico por imágenes y ecografía veterinaria",
-    iconName: "ultrasound",
-  },
-  {
-    id: "radiografia",
-    number: "05",
-    title: "Radiografía",
-    intakeService: "Ecografía / Rayos X",
-    tagline: "Imágenes diagnósticas de alta nitidez para trauma y tórax.",
-    description:
-      "Evaluación radiológica ósea, articular, torácica y abdominal con obtención rápida de placas para decisiones clínicas oportunas.",
-    includes: [
-      "Estudios traumatológicos de columna, cadera y extremidades",
-      "Evaluación cardiopulmonar y de vías respiratorias",
-      "Detección de cuerpos extraños u obstrucciones digestivas",
-    ],
-    recommendation:
-      "Indispensable ante cojeras súbitas, caídas, atropellos o tos persistente.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Diagnóstico radiológico veterinario de alta precisión",
-    iconName: "xray",
-  },
-  {
-    id: "petshop",
-    number: "06",
-    title: "Pet Shop",
-    intakeService: "Consulta Médica",
-    tagline: "Nutrición medicada, farmacia veterinaria y accesorios seleccionados.",
-    description:
-      "Contamos con dietas de prescripción clínica, alimentos super premium, antiparasitarios y artículos de cuidado respaldados por nuestros médicos.",
-    includes: [
-      "Alimentos medicados y dietas balanceadas por etapa de vida",
-      "Farmacia veterinaria con productos originales garantizados",
-      "Accesorios ergonómicos, higiene dental y enriquecimiento",
-    ],
-    recommendation:
-      "Consulte con nuestro equipo para elegir la dieta ideal según el peso y condición médica de su mascota.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Nutrición y accesorios seleccionados en Pet Shop veterinario",
-    iconName: "petshop",
-  },
-];
-
-const TEAM_MEMBERS: TeamMember[] = [
   {
     initials: "KN",
     name: "Dra. Kelly Núñez del Prado",
-    role: "Médico Veterinario",
-    credential: "C.M.V.P. 12945 · Medicina de animales menores y felinos",
-    area: "veterinario",
+    role: "Médico Veterinario · C.M.V.P. 12945",
+    detail: "Especialista en Medicina General y Felina",
+    ringClass: "ring-teal-500",
+    bgClass: "bg-teal-50 text-teal-800",
+    badgeText: "C.M.V.P. 12945",
   },
   {
     initials: "JP",
     name: "Bach. Jacqueline Pomasoncco Villegas",
     role: "Equipo Médico Veterinario",
-    credential: "Medicina Veterinaria · Universidad Ricardo Palma",
-    area: "veterinario",
+    detail: "Medicina Veterinaria · Univ. Ricardo Palma",
+    ringClass: "ring-sky-500",
+    bgClass: "bg-sky-50 text-sky-800",
+    badgeText: "Univ. Ricardo Palma",
   },
   {
     initials: "JO",
     name: "Jaff Ochoa",
-    role: "Grooming y Estética",
-    credential: "Especialista en corte, baño medicado y estilo",
-    area: "grooming",
+    role: "Especialista en Grooming y Estilo",
+    detail: "Baño dermatológico y estética canina/felina",
+    ringClass: "ring-amber-400",
+    bgClass: "bg-amber-50 text-amber-800",
+    badgeText: "Grooming & Estilo",
   },
   {
     initials: "FB",
     name: "Fanny Berna",
-    role: "Grooming y Estética",
-    credential: "Especialista en corte, cuidado de manto y estilo",
-    area: "grooming",
+    role: "Especialista en Grooming y Estilo",
+    detail: "Corte de raza, cuidado de manto y bienestar",
+    ringClass: "ring-amber-400",
+    bgClass: "bg-amber-50 text-amber-800",
+    badgeText: "Grooming & Estilo",
   },
+];
+
+const ADMIN_TEAM: TeamPerson[] = [
   {
     initials: "AG",
     name: "Arturo Gutiérrez",
     role: "Equipo Administrativo",
-    credential: "Gestión operativa y atención al cliente",
-    area: "administrativo",
+    detail: "Gestión operativa y atención al cliente",
+    ringClass: "ring-slate-300",
+    bgClass: "bg-slate-100 text-slate-700",
+    badgeText: "Administración",
   },
   {
     initials: "HM",
     name: "Haydeé Medina Reyes",
     role: "Equipo Administrativo",
-    credential: "Supervisión y coordinación de atención",
-    area: "administrativo",
+    detail: "Coordinación clínica y recepción",
+    ringClass: "ring-slate-300",
+    bgClass: "bg-slate-100 text-slate-700",
+    badgeText: "Administración",
   },
   {
     initials: "MM",
     name: "Marino Miranda González",
     role: "Equipo Administrativo",
-    credential: "Soporte administrativo y logística clínica",
-    area: "administrativo",
+    detail: "Soporte operativo y logística",
+    ringClass: "ring-slate-300",
+    bgClass: "bg-slate-100 text-slate-700",
+    badgeText: "Administración",
   },
 ];
 
-const INTAKE_SERVICES: string[] = [
-  "Consulta Médica",
-  "Baño / Grooming",
-  "Ecografía / Rayos X",
-  "Urgencia 24h",
-];
-
-function AnimatedCounter({
+function BubbleCounter({
   end,
   suffix = "",
-  label,
-  sublabel,
+  title,
+  subtitle,
+  bubbleStyle,
+  accentColor,
   duration = 1500,
-}: AnimatedCounterProps) {
+}: BubbleCounterProps) {
   const [count, setCount] = useState<number>(0);
-  const [hasStarted, setHasStarted] = useState<boolean>(false);
-  const ref = useRef<HTMLDivElement | null>(null);
+  const [started, setStarted] = useState<boolean>(false);
+  const bubbleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const node = ref.current;
+    const node = bubbleRef.current;
     if (!node) return;
 
     const observer = new IntersectionObserver(
       (entries: IntersectionObserverEntry[]) => {
         entries.forEach((entry: IntersectionObserverEntry) => {
-          if (entry.isIntersecting && !hasStarted) {
-            setHasStarted(true);
+          if (entry.isIntersecting && !started) {
+            setStarted(true);
           }
         });
       },
@@ -316,75 +375,80 @@ function AnimatedCounter({
     return () => {
       observer.disconnect();
     };
-  }, [hasStarted]);
+  }, [started]);
 
   useEffect(() => {
-    if (!hasStarted) return;
+    if (!started) return;
 
-    let frameId: number;
-    let startTime: number | null = null;
+    let rafId: number;
+    let startTimestamp: number | null = null;
 
-    const animate = (timestamp: number): void => {
-      if (startTime === null) {
-        startTime = timestamp;
+    const tick = (timestamp: number): void => {
+      if (startTimestamp === null) {
+        startTimestamp = timestamp;
       }
-      const elapsed = timestamp - startTime;
+      const elapsed = timestamp - startTimestamp;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 4);
       setCount(Math.round(eased * end));
 
       if (progress < 1) {
-        frameId = window.requestAnimationFrame(animate);
+        rafId = window.requestAnimationFrame(tick);
       } else {
         setCount(end);
       }
     };
 
-    frameId = window.requestAnimationFrame(animate);
+    rafId = window.requestAnimationFrame(tick);
     return () => {
-      window.cancelAnimationFrame(frameId);
+      window.cancelAnimationFrame(rafId);
     };
-  }, [hasStarted, end, duration]);
+  }, [started, end, duration]);
 
   return (
-    <div ref={ref} className="py-7 md:px-8 first:md:pl-0 last:md:pr-0">
-      <p className="font-serif text-4xl sm:text-5xl text-white tracking-tight tabular-nums leading-none">
+    <div
+      ref={bubbleRef}
+      className={`p-8 sm:p-10 transition-transform duration-500 hover:-translate-y-1.5 shadow-sm ${bubbleStyle}`}
+    >
+      <p
+        className={`text-5xl sm:text-6xl font-extrabold tracking-tight tabular-nums ${accentColor}`}
+      >
         {count}
-        <span className="text-[#10B981]">{suffix}</span>
+        <span>{suffix}</span>
       </p>
-      <p className="mt-2.5 text-sm font-semibold text-white">{label}</p>
-      <p className="mt-0.5 text-xs text-emerald-200/75">{sublabel}</p>
+      <h3 className="mt-3 text-lg sm:text-xl font-bold text-slate-900">
+        {title}
+      </h3>
+      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+        {subtitle}
+      </p>
     </div>
   );
 }
 
 export function VetClinicPage() {
-  // Galería rotativa del Hero (cada 4 segundos)
-  const [heroSlideIndex, setHeroSlideIndex] = useState<number>(0);
+  // Hero rotativo cada 4 segundos
+  const [heroIndex, setHeroIndex] = useState<number>(0);
 
-  // Explorador interactivo de 6 especialidades
-  const [selectedSpecialtyIndex, setSelectedSpecialtyIndex] =
-    useState<number>(0);
+  // Triaje interactivo (Perro vs Gato + Burbujas de necesidad)
+  const [selectedSpecies, setSelectedSpecies] = useState<PetSpecies>("Perro");
+  const [selectedNeed, setSelectedNeed] = useState<NeedId>("chequeo");
 
-  // Filtro de equipo humano
-  const [teamFilter, setTeamFilter] = useState<
-    "todos" | "veterinario" | "grooming" | "administrativo"
-  >("todos");
-
-  // Agendador Rápido en 3 Pasos conectado a WhatsApp
-  const [step, setStep] = useState<number>(1);
-  const [serviceType, setServiceType] = useState<string>("Consulta Médica");
-  const [petType, setPetType] = useState<string>("Perro");
-  const [preferredShift, setPreferredShift] = useState<string>("Mañana");
+  // Agendador rápido en 3 pasos conectado a WhatsApp
+  const [bookingStep, setBookingStep] = useState<number>(1);
+  const [bookingService, setBookingService] =
+    useState<string>("Consulta Médica");
+  const [bookingPet, setBookingPet] = useState<string>("Perro");
+  const [bookingShift, setBookingShift] = useState<string>("Mañana");
   const [ownerName, setOwnerName] = useState<string>("");
   const [petName, setPetName] = useState<string>("");
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setHeroSlideIndex((prev: number) => (prev + 1) % HERO_SLIDES.length);
+    const timer = window.setInterval(() => {
+      setHeroIndex((prev: number) => (prev + 1) % HERO_SLIDES.length);
     }, 4000);
     return () => {
-      window.clearInterval(interval);
+      window.clearInterval(timer);
     };
   }, []);
 
@@ -398,81 +462,85 @@ export function VetClinicPage() {
     }
   };
 
-  const handleBookSpecialty = (intakeServiceName: string): void => {
-    setServiceType(intakeServiceName);
-    setStep(2);
+  const handleReserveFromTriage = (
+    species: PetSpecies,
+    intakeService: string
+  ): void => {
+    setBookingPet(species);
+    setBookingService(intakeService);
+    setBookingStep(2);
     scrollToSection("agendador");
   };
 
-  const buildBookingWhatsAppMessage = (): string => {
-    const owner = ownerName.trim() || "Tutor";
+  const buildWhatsAppBookingText = (): string => {
+    const tutor = ownerName.trim() || "Tutor";
     const pet = petName.trim() || "Mi engreído";
     return [
-      "Hola Clínica Veterinaria San Marcos, deseo agendar una atención:",
+      "¡Hola Clínica Veterinaria San Marcos! Quisiera agendar una cita:",
       "",
-      `• Servicio: ${serviceType}`,
-      `• Mascota: ${petType} (${pet})`,
-      `• Turno preferido: ${preferredShift}`,
-      `• Tutor: ${owner}`,
+      `• Servicio: ${bookingService}`,
+      `• Mascota: ${bookingPet} (${pet})`,
+      `• Horario preferido: ${bookingShift}`,
+      `• Nombre del tutor: ${tutor}`,
       "",
-      "Quedo atento a su confirmación de horario. ¡Gracias!",
+      "Quedo atento a su confirmación. ¡Muchas gracias!",
     ].join("\n");
   };
 
-  const renderSpecialtyIcon = (
-    iconName: SpecialtyItem["iconName"],
-    isActive: boolean
-  ) => {
-    const colorClass = isActive ? "text-[#10B981]" : "text-[#0D4A3A]";
-    switch (iconName) {
-      case "stethoscope":
-        return <Stethoscope className={`w-5 h-5 ${colorClass}`} />;
-      case "scissors":
-        return <Scissors className={`w-5 h-5 ${colorClass}`} />;
-      case "emergency":
+  const renderNeedIcon = (id: NeedId, active: boolean) => {
+    const cls = active ? "w-5 h-5 text-white" : "w-5 h-5 text-emerald-700";
+    switch (id) {
+      case "chequeo":
+        return <Stethoscope className={cls} />;
+      case "grooming":
+        return <Scissors className={cls} />;
+      case "imagenes":
+        return <Activity className={cls} />;
+      case "urgencia":
         return (
-          <HeartPulse
-            className={`w-5 h-5 ${isActive ? "text-[#EF4444]" : "text-[#EF4444]"}`}
+          <ShieldAlert
+            className={active ? "w-5 h-5 text-white" : "w-5 h-5 text-rose-500"}
           />
         );
-      case "ultrasound":
-        return <Activity className={`w-5 h-5 ${colorClass}`} />;
-      case "xray":
-        return <Radio className={`w-5 h-5 ${colorClass}`} />;
       case "petshop":
-        return <ShoppingBag className={`w-5 h-5 ${colorClass}`} />;
+        return <ShoppingBag className={cls} />;
     }
   };
 
-  const currentSpecialty: SpecialtyItem = SPECIALTIES[selectedSpecialtyIndex];
-  const filteredTeam: TeamMember[] =
-    teamFilter === "todos"
-      ? TEAM_MEMBERS
-      : TEAM_MEMBERS.filter((m: TeamMember) => m.area === teamFilter);
+  const activeTriageDetail: NeedDetail =
+    TRIAGE_DATA[selectedSpecies][selectedNeed];
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#062C22] font-sans antialiased selection:bg-[#10B981] selection:text-white">
+    <div className="min-h-screen bg-[#FAF9F6] text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white">
       <style>{`
-        @keyframes marquee {
+        @keyframes floatSlow {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-6px);
+          }
+        }
+        @keyframes fadeScale {
           0% {
-            transform: translate3d(0%, 0, 0);
+            opacity: 0;
+            transform: translateY(8px) scale(0.99);
           }
           100% {
-            transform: translate3d(-50%, 0, 0);
+            opacity: 1;
+            transform: translateY(0px) scale(1);
           }
         }
-        .animate-marquee {
-          display: flex;
-          width: max-content;
-          animation: marquee 30s linear infinite;
+        .animate-float-slow {
+          animation: floatSlow 5s ease-in-out infinite;
         }
-        .animate-marquee:hover {
-          animation-play-state: paused;
+        .animate-fade-scale {
+          animation: fadeScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
       `}</style>
 
-      {/* HEADER EJECUTIVO CON BOTÓN DE EMERGENCIAS 24H */}
-      <header className="sticky top-0 z-40 bg-[#062C22]/95 backdrop-blur-md border-b border-white/10">
+      {/* 1. BARRA SUPERIOR (HEADER) 100% BLANCA PARA SU LOGO ORIGINAL */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <a
             href="#inicio"
@@ -482,45 +550,54 @@ export function VetClinicPage() {
             }}
             className="flex items-center gap-3 group"
           >
-            <div className="h-10 w-10 rounded-xl bg-[#0D4A3A] border border-[#10B981]/40 flex items-center justify-center text-[#10B981] shadow-sm">
-              <HeartPulse className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-serif text-white text-lg sm:text-xl tracking-tight leading-none block">
+            <img
+              src="/logo-sanmarcos.png"
+              alt="Clínica Veterinaria San Marcos"
+              className="h-11 w-auto object-contain"
+            />
+            <div className="flex flex-col">
+              <span className="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight leading-tight">
                 Clínica Veterinaria San Marcos
               </span>
-              <span className="text-[11px] uppercase tracking-[0.18em] text-[#10B981] font-medium mt-1 block">
-                Fundada en 1996 · San Juan de Miraflores
+              <span className="text-[11px] font-semibold text-emerald-700 tracking-wide">
+                Desde 1996 · San Juan de Miraflores
               </span>
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-emerald-100/80 font-medium">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
             <button
               type="button"
-              onClick={() => scrollToSection("especialidades")}
-              className="hover:text-[#10B981] transition-colors cursor-pointer"
+              onClick={() => scrollToSection("triaje")}
+              className="hover:text-emerald-600 transition-colors cursor-pointer"
             >
-              Especialidades
+              Servicios
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection("agendador")}
-              className="hover:text-[#10B981] transition-colors cursor-pointer"
+              onClick={() => scrollToSection("trayectoria")}
+              className="hover:text-emerald-600 transition-colors cursor-pointer"
             >
-              Agendar Cita
+              Trayectoria
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("equipo")}
-              className="hover:text-[#10B981] transition-colors cursor-pointer"
+              className="hover:text-emerald-600 transition-colors cursor-pointer"
             >
               Equipo Médico
             </button>
             <button
               type="button"
+              onClick={() => scrollToSection("agendador")}
+              className="hover:text-emerald-600 transition-colors cursor-pointer"
+            >
+              Agendar Cita
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection("ubicacion")}
-              className="hover:text-[#10B981] transition-colors cursor-pointer"
+              className="hover:text-emerald-600 transition-colors cursor-pointer"
             >
               Ubicación
             </button>
@@ -533,359 +610,288 @@ export function VetClinicPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#EF4444] hover:bg-red-600 text-white px-3.5 py-2.5 rounded-lg text-xs uppercase tracking-[0.12em] font-bold shadow-lg shadow-red-500/25 transition-all"
+              className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md shadow-rose-500/25 transition-all"
             >
               <span className="h-2 w-2 rounded-full bg-white animate-ping" />
-              <ShieldAlert className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Emergencias 24h</span>
-              <span className="sm:hidden">24h</span>
+              <span>Emergencias 24h</span>
             </a>
-
-            <button
-              type="button"
-              onClick={() => scrollToSection("agendador")}
-              className="hidden md:inline-flex items-center gap-2 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-4 py-2.5 rounded-lg text-xs uppercase tracking-[0.14em] font-bold transition-all cursor-pointer"
-            >
-              Agendar
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
       </header>
 
-      {/* 1. PORTADA VIVA CON GALERÍA ROTATIVA Y CONTADORES ANIMADOS */}
+      {/* 2. PORTADA (HERO) A PANTALLA COMPLETA CON IMÁGENES ROTATIVAS DE MASCOTAS EN EL FONDO */}
       <section
         id="inicio"
-        className="relative bg-[#062C22] text-white overflow-hidden border-b border-white/10"
+        className="relative min-h-[88vh] flex items-center overflow-hidden bg-white border-b border-slate-100"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#0D4A3A_0%,#062C22_65%)]" />
+        {/* 4 fotografías reales de perros y gatos rotando cada 4 segundos en todo el fondo */}
+        {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
+          <img
+            key={slide.url}
+            src={slide.url}
+            alt={slide.alt}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+              index === heroIndex ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-20 lg:pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Columna Principal Izquierda */}
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-medium text-emerald-100">
-                  <Award className="w-3.5 h-3.5 text-[#10B981]" />
-                  Fundada en 1996 · Más de 30 años de trayectoria
-                </span>
+        {/* Degradado cálido lateral para lectura nítida */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/25 sm:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-transparent to-white/40" />
 
-                <span className="inline-flex items-center gap-2 bg-[#EF4444]/15 border border-[#EF4444]/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-red-200">
-                  <span className="h-2 w-2 rounded-full bg-[#EF4444] animate-pulse" />
-                  Emergencias Veterinarias 24h
-                </span>
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24 w-full">
+          <div className="max-w-2xl">
+            {/* Píldora flotante de trayectoria */}
+            <div className="animate-float-slow inline-flex items-center gap-2.5 bg-emerald-50/95 backdrop-blur-sm border border-emerald-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-emerald-800 shadow-sm mb-6">
+              <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
+              <span>Fundada en 1996 · {HERO_SLIDES[heroIndex].tag}</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-slate-900 leading-[1.06]">
+              Más de 30 años cuidando la salud de{" "}
+              <span className="text-emerald-600">tu engreído.</span>
+            </h1>
+
+            <p className="mt-6 text-base sm:text-xl text-slate-700 leading-relaxed font-medium max-w-xl">
+              Atención veterinaria cálida, diagnóstico por ecografía y rayos X,
+              grooming profesional y urgencias las 24 horas en San Juan de
+              Miraflores.
+            </p>
+
+            {/* Píldoras flotantes de horarios reales */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 shadow-sm">
+                <Clock className="w-4 h-4 text-emerald-600" />
+                <span>Lun–Sáb 8:30am–8pm</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[60px] tracking-tight leading-[1.08] text-white">
-                Más de 30 años cuidando la salud de{" "}
-                <span className="italic text-[#10B981]">tu engreído.</span>
-              </h1>
-
-              <p className="mt-5 text-base sm:text-lg text-emerald-100/85 max-w-xl leading-relaxed">
-                Medicina veterinaria integral, diagnóstico por ecografía y
-                rayos X, grooming especializado y atención de urgencias las 24
-                horas en San Juan de Miraflores.
-              </p>
-
-              {/* Tarjeta compacta de horarios reales */}
-              <div className="mt-6 inline-flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 bg-[#0D4A3A]/70 border border-[#10B981]/25 rounded-xl px-4 py-3 text-xs text-emerald-100">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#10B981] shrink-0" />
-                  <span>
-                    <strong className="text-white">Lun – Sáb:</strong> 8:30 a. m.
-                    – 8:00 p. m.
-                  </span>
-                </div>
-                <span className="hidden sm:inline text-white/20">|</span>
-                <div>
-                  <strong className="text-white">Dom y feriados:</strong> 9:00
-                  a. m. – 4:00 p. m.
-                </div>
+              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 shadow-sm">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                <span>Dom y feriados 9am–4pm</span>
               </div>
+            </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            {/* Botones píldora (rounded-full) */}
+            <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button
+                type="button"
+                onClick={() => scrollToSection("agendador")}
+                className="group inline-flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full text-sm sm:text-base font-bold shadow-xl shadow-emerald-600/25 transition-all cursor-pointer"
+              >
+                <Calendar className="w-5 h-5" />
+                Agendar Cita Rápida
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+
+              <a
+                href={waLink(
+                  "¡EMERGENCIA 24H! Necesito atención veterinaria inmediata en Clínica Veterinaria San Marcos."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 bg-rose-500 hover:bg-rose-600 text-white px-8 py-4 rounded-full text-sm sm:text-base font-bold shadow-xl shadow-rose-500/25 transition-all"
+              >
+                <ShieldAlert className="w-5 h-5" />
+                Emergencia 24h
+              </a>
+            </div>
+
+            {/* Indicadores interactivos discretos del carrusel */}
+            <div className="mt-10 flex items-center gap-2.5">
+              {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
                 <button
+                  key={slide.url}
                   type="button"
-                  onClick={() => scrollToSection("agendador")}
-                  className="group inline-flex items-center justify-center gap-3 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-7 py-4 rounded-xl text-xs uppercase tracking-[0.16em] font-bold transition-all cursor-pointer shadow-lg shadow-emerald-950/40"
-                >
-                  Agendar cita en 3 pasos
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-
-                <a
-                  href={waLink(
-                    "Hola Clínica Veterinaria San Marcos, deseo realizar una consulta sobre la atención de mi mascota."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 border border-white/25 hover:border-[#10B981] bg-white/5 hover:bg-white/10 text-white px-7 py-4 rounded-xl text-xs uppercase tracking-[0.16em] font-semibold transition-all"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#10B981]" />
-                  WhatsApp Directo
-                </a>
-              </div>
+                  onClick={() => setHeroIndex(index)}
+                  aria-label={`Ver fotografía ${index + 1}`}
+                  className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
+                    index === heroIndex
+                      ? "w-10 bg-emerald-600"
+                      : "w-2.5 bg-slate-300 hover:bg-emerald-400"
+                  }`}
+                />
+              ))}
             </div>
-
-            {/* Galería Automática del Hero (cada 4 segundos) */}
-            <div className="lg:col-span-5">
-              <div className="bg-[#0D4A3A]/60 border border-[#10B981]/30 rounded-2xl p-3 shadow-2xl">
-                <div className="relative h-72 sm:h-80 lg:h-[370px] w-full rounded-xl overflow-hidden bg-[#062C22]">
-                  {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
-                    <img
-                      key={slide.url}
-                      src={slide.url}
-                      alt={slide.alt}
-                      className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-                        index === heroSlideIndex ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  ))}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#062C22] via-transparent to-transparent opacity-85" />
-
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-white bg-[#062C22]/85 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-lg">
-                      {HERO_SLIDES[heroSlideIndex].badge}
-                    </span>
-                    <span className="text-xs font-mono text-[#10B981] bg-[#062C22]/85 px-2.5 py-1 rounded-lg border border-[#10B981]/30">
-                      0{heroSlideIndex + 1}/0{HERO_SLIDES.length}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Indicadores de carrusel */}
-                <div className="mt-3 flex items-center justify-between px-1">
-                  <div className="flex items-center gap-2">
-                    {HERO_SLIDES.map((slide: HeroSlide, index: number) => (
-                      <button
-                        key={slide.badge}
-                        type="button"
-                        onClick={() => setHeroSlideIndex(index)}
-                        aria-label={`Mostrar imagen ${index + 1}`}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          index === heroSlideIndex
-                            ? "w-8 bg-[#10B981]"
-                            : "w-2 bg-white/30 hover:bg-white/60"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[11px] text-emerald-200/80">
-                    Av. San Juan 581 · SJM
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* BARRA DE CONTADORES ANIMADOS AL SCROLL */}
-        <div className="relative border-t border-white/10 bg-[#041F18]/90">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
-            <AnimatedCounter
-              end={30}
-              suffix="+"
-              label="Años de experiencia"
-              sublabel="Fundada en 1996 en San Juan de Miraflores"
-              duration={1500}
-            />
-
-            <AnimatedCounter
-              end={24}
-              suffix="/7"
-              label="Atención de emergencias"
-              sublabel="Estabilización y urgencias veterinarias continuas"
-              duration={1300}
-            />
-
-            <AnimatedCounter
-              end={6}
-              label="Especialidades integrales"
-              sublabel="Consulta, Imágenes, Grooming, Urgencias y Pet Shop"
-              duration={1100}
-            />
           </div>
         </div>
       </section>
 
-      {/* CINTA CONTINUA EN MOVIMIENTO (MARQUEE) */}
-      <div className="bg-[#0D4A3A] border-b border-[#10B981]/30 py-3.5 overflow-hidden select-none">
-        <div className="animate-marquee flex items-center">
-          {[0, 1].map((loopIndex: number) => (
-            <div key={loopIndex} className="flex items-center shrink-0">
-              {MARQUEE_ITEMS.map((item: string) => (
-                <div key={`${loopIndex}-${item}`} className="flex items-center">
-                  <span className="uppercase tracking-[0.2em] text-xs font-semibold text-white px-6">
-                    {item}
-                  </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 2. EXPLORADOR INTERACTIVO DE ESPECIALIDADES (6 FRENTES) */}
-      <section
-        id="especialidades"
-        className="py-20 lg:py-28 bg-[#FAF9F6] border-b border-emerald-950/10"
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between pb-10 border-b border-emerald-950/10 gap-6">
-            <div>
-              <span className="uppercase tracking-[0.2em] text-xs font-bold text-[#0D4A3A]">
-                Servicios Clínicos y Bienestar
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-5xl tracking-tight text-[#062C22]">
-                Especialidades y servicios.
-              </h2>
-            </div>
-            <p className="text-slate-600 max-w-md text-sm sm:text-base leading-relaxed">
-              Seleccione cada área para conocer qué incluye la atención,
-              nuestras recomendaciones médicas y agendar su cita directamente.
+      {/* 3. SECCIÓN 1: TRIAJE INTERACTIVO DE MASCOTAS (PERRO VS. GATO) */}
+      <section id="triaje" className="py-20 lg:py-28 bg-[#FAF9F6]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              <PawPrint className="w-3.5 h-3.5" />
+              Asistente Interactivo
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              Triaje Interactivo de Mascotas
+            </h2>
+            <p className="mt-3 text-slate-600 text-base sm:text-lg">
+              Elige a tu engreído y toca lo que necesita hoy para ver qué
+              incluye nuestra atención y reservar en un clic.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Selector Vertical de 6 Especialidades */}
-            <div className="lg:col-span-5 space-y-2.5">
-              {SPECIALTIES.map((spec: SpecialtyItem, index: number) => {
-                const isSelected = index === selectedSpecialtyIndex;
-                return (
-                  <button
-                    key={spec.id}
-                    type="button"
-                    onClick={() => setSelectedSpecialtyIndex(index)}
-                    className={`w-full text-left p-4 sm:p-5 rounded-xl border flex items-center justify-between gap-4 transition-all duration-300 cursor-pointer group ${
+          {/* Paso A: Botones circulares grandes Perro vs Gato */}
+          <div className="mt-10 flex items-center justify-center gap-6 sm:gap-10">
+            {(
+              [
+                {
+                  species: "Perro" as PetSpecies,
+                  emoji: "🐶",
+                  label: "Perro",
+                  img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80",
+                },
+                {
+                  species: "Gato" as PetSpecies,
+                  emoji: "🐱",
+                  label: "Gato",
+                  img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80",
+                },
+              ] as const
+            ).map((item) => {
+              const isSelected = selectedSpecies === item.species;
+              return (
+                <button
+                  key={item.species}
+                  type="button"
+                  onClick={() => setSelectedSpecies(item.species)}
+                  className="group flex flex-col items-center gap-3 cursor-pointer focus:outline-none"
+                >
+                  <div
+                    className={`relative h-28 w-28 sm:h-36 sm:w-36 rounded-full p-1.5 transition-all duration-300 ${
                       isSelected
-                        ? "bg-[#062C22] text-white border-[#062C22] shadow-lg"
-                        : "bg-white hover:bg-emerald-50/70 text-[#062C22] border-slate-200"
+                        ? "bg-gradient-to-tr from-emerald-500 to-teal-400 scale-105 shadow-xl shadow-emerald-500/25"
+                        : "bg-slate-200 hover:bg-emerald-300 opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <div className="flex items-center gap-3.5">
-                      <div
-                        className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                          isSelected ? "bg-white/10" : "bg-emerald-50"
-                        }`}
-                      >
-                        {renderSpecialtyIcon(spec.iconName, isSelected)}
-                      </div>
-                      <div>
-                        <span
-                          className={`text-[11px] font-mono block ${
-                            isSelected ? "text-[#10B981]" : "text-slate-400"
-                          }`}
-                        >
-                          {spec.number}
-                        </span>
-                        <span className="font-serif text-lg sm:text-xl leading-snug block">
-                          {spec.title}
-                        </span>
-                      </div>
-                    </div>
-
-                    <ArrowRight
-                      className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                        isSelected
-                          ? "text-[#10B981] translate-x-1"
-                          : "text-slate-400 group-hover:translate-x-1 group-hover:text-[#062C22]"
-                      }`}
+                    <img
+                      src={item.img}
+                      alt={item.label}
+                      className="w-full h-full object-cover rounded-full border-4 border-white"
                     />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Panel Detallado de la Especialidad Seleccionada */}
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xl">
-              <div className="relative h-56 sm:h-64 w-full bg-[#062C22] overflow-hidden">
-                <img
-                  key={currentSpecialty.id}
-                  src={currentSpecialty.imageUrl}
-                  alt={currentSpecialty.imageAlt}
-                  className="w-full h-full object-cover object-center opacity-85 transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#062C22] via-[#062C22]/30 to-transparent" />
-
-                <div className="absolute top-5 left-6 right-6 flex items-center justify-between">
-                  <span className="bg-[#062C22]/90 text-[#10B981] border border-[#10B981]/30 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-                    Especialidad {currentSpecialty.number}
-                  </span>
-                  {currentSpecialty.id === "emergencias" && (
-                    <span className="bg-[#EF4444] text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider animate-pulse">
-                      Disponible 24h
+                    <span className="absolute -bottom-1 -right-1 h-10 w-10 rounded-full bg-white shadow-md flex items-center justify-center text-xl">
+                      {item.emoji}
                     </span>
-                  )}
+                  </div>
+                  <span
+                    className={`px-5 py-1.5 rounded-full text-sm font-extrabold transition-colors ${
+                      isSelected
+                        ? "bg-emerald-600 text-white"
+                        : "bg-white text-slate-700 border border-slate-200"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Paso B: Burbujas interactivas de necesidades */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {NEED_OPTIONS.map((need) => {
+              const active = selectedNeed === need.id;
+              const isUrgency = need.id === "urgencia";
+              return (
+                <button
+                  key={need.id}
+                  type="button"
+                  onClick={() => setSelectedNeed(need.id)}
+                  className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-bold transition-all duration-300 cursor-pointer shadow-sm ${
+                    active
+                      ? isUrgency
+                        ? "bg-rose-500 text-white scale-105 shadow-lg shadow-rose-500/25"
+                        : "bg-emerald-600 text-white scale-105 shadow-lg shadow-emerald-600/25"
+                      : "bg-white hover:bg-emerald-50 text-slate-800 border border-slate-200"
+                  }`}
+                >
+                  {renderNeedIcon(need.id, active)}
+                  <span>{need.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Paso C: Tarjeta flotante orgánica con detalle y botón directo */}
+          <div
+            key={`${selectedSpecies}-${selectedNeed}`}
+            className="animate-fade-scale mt-10 bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-900/5 p-7 sm:p-12"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    className={`px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${activeTriageDetail.badgeColor}`}
+                  >
+                    {selectedSpecies === "Perro" ? "🐶 Atención Canina" : "🐱 Atención Felina"}
+                  </span>
+                  <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                    {activeTriageDetail.label}
+                  </span>
                 </div>
 
-                <div className="absolute bottom-5 left-6 right-6">
-                  <h3 className="font-serif text-2xl sm:text-3xl text-white">
-                    {currentSpecialty.title}
-                  </h3>
-                </div>
+                <h3 className="mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                  {activeTriageDetail.title}
+                </h3>
+
+                <p className="mt-2 text-base sm:text-lg text-emerald-700 font-semibold">
+                  {activeTriageDetail.subtitle}
+                </p>
+
+                <ul className="mt-6 space-y-3">
+                  {activeTriageDetail.includes.map((point: string) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-3 text-sm sm:text-base text-slate-700"
+                    >
+                      <span className="mt-0.5 h-6 w-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="p-6 sm:p-9">
-                <p className="text-[#0D4A3A] font-semibold text-base">
-                  {currentSpecialty.tagline}
-                </p>
-                <p className="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
-                  {currentSpecialty.description}
-                </p>
-
-                <div className="mt-6 pt-6 border-t border-slate-100">
-                  <p className="uppercase tracking-[0.16em] text-xs font-bold text-[#062C22] mb-3.5">
-                    ¿Qué incluye esta atención?
-                  </p>
-                  <ul className="space-y-2.5">
-                    {currentSpecialty.includes.map((point: string) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3 text-sm text-slate-700"
-                      >
-                        <span className="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 text-[#0D4A3A] flex items-center justify-center shrink-0">
-                          <Check className="w-3 h-3 stroke-[3]" />
-                        </span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Recomendación clínica */}
-                <div className="mt-6 bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-4 flex items-start gap-3">
-                  <Sparkles className="w-5 h-5 text-[#0D4A3A] shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-sm text-[#062C22]">
-                    <strong className="font-semibold">
-                      Recomendación veterinaria:{" "}
-                    </strong>
-                    {currentSpecialty.recommendation}
+              <div className="lg:col-span-5 flex flex-col justify-between bg-[#FAF9F6] rounded-[2rem] p-6 sm:p-8 border border-slate-100">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-3.5 py-1.5 rounded-full">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Consejo del Veterinario
                   </div>
+                  <p className="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                    “{activeTriageDetail.vetTip}”
+                  </p>
                 </div>
 
-                <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="mt-8 space-y-3">
                   <button
                     type="button"
                     onClick={() =>
-                      handleBookSpecialty(currentSpecialty.intakeService)
+                      handleReserveFromTriage(
+                        selectedSpecies,
+                        activeTriageDetail.intakeService
+                      )
                     }
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#062C22] hover:bg-[#0D4A3A] text-white px-6 py-3.5 rounded-xl text-xs uppercase tracking-[0.15em] font-bold transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 rounded-full text-sm font-bold shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
                   >
-                    <Calendar className="w-4 h-4 text-[#10B981]" />
-                    Agendar este servicio
+                    Reservar este servicio
+                    <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <a
                     href={waLink(
-                      `Hola Clínica Veterinaria San Marcos, deseo información sobre: ${currentSpecialty.title}.`
+                      `Hola Clínica Veterinaria San Marcos, tengo un ${selectedSpecies} y deseo consultar sobre: ${activeTriageDetail.title}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.15em] font-bold text-[#0D4A3A] hover:text-[#10B981] py-2.5 transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold transition-colors"
                   >
-                    Consultar por WhatsApp
-                    <ArrowUpRight className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 text-emerald-600" />
+                    Preguntar por WhatsApp
                   </a>
                 </div>
               </div>
@@ -894,589 +900,514 @@ export function VetClinicPage() {
         </div>
       </section>
 
-      {/* 3. AGENDADOR RÁPIDO EN 3 PASOS CONECTADO A WHATSAPP */}
-      <section
-        id="agendador"
-        className="py-20 lg:py-28 bg-[#062C22] text-white border-b border-white/10"
-      >
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="uppercase tracking-[0.2em] text-xs font-bold text-[#10B981]">
-              Reserva Inmediata sin Llamadas
+      {/* SECCIÓN 2: NÚMEROS VIVOS EN BURBUJAS ORGÁNICAS (CONTADORES ANIMADOS) */}
+      <section id="trayectoria" className="py-16 lg:py-24 bg-white border-y border-slate-100">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+              Confianza que trasciende generaciones
             </span>
-            <h2 className="mt-2 font-serif text-3xl sm:text-5xl tracking-tight text-white">
-              Agendador Rápido en 3 Pasos
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Respaldo real en cada consulta
             </h2>
-            <p className="mt-3 text-emerald-100/80 text-sm sm:text-base">
-              Prepare los datos de su mascota en segundos y envíe su reserva
-              directamente a nuestro WhatsApp (+51 922 943 844).
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-center">
+            {/* Burbuja 1: Menta suave */}
+            <BubbleCounter
+              end={30}
+              suffix="+"
+              title="Años de experiencia"
+              subtitle="Fundada en 1996 en San Juan de Miraflores cuidando familias y mascotas."
+              bubbleStyle="bg-emerald-50/90 border border-emerald-200/70 rounded-[2.75rem] rounded-tl-[4rem]"
+              accentColor="text-emerald-600"
+              duration={1500}
+            />
+
+            {/* Burbuja 2: Coral suave */}
+            <BubbleCounter
+              end={24}
+              suffix="/7"
+              title="Atención de emergencias"
+              subtitle="Equipo médico listo para estabilización y urgencias las 24 horas."
+              bubbleStyle="bg-rose-50/90 border border-rose-200/70 rounded-[2.75rem] rounded-br-[4rem]"
+              accentColor="text-rose-500"
+              duration={1300}
+            />
+
+            {/* Burbuja 3: Arena cálida */}
+            <BubbleCounter
+              end={100}
+              suffix="%"
+              title="Vocación y equipamiento propio"
+              subtitle="Ecografía, rayos X, farmacia y grooming en un mismo lugar."
+              bubbleStyle="bg-amber-50/90 border border-amber-200/70 rounded-[2.75rem] rounded-tr-[4rem]"
+              accentColor="text-amber-600"
+              duration={1600}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* SECCIÓN 3: EQUIPO MÉDICO EN RETRATOS CIRCULARES MODERNOS */}
+      <section id="equipo" className="py-20 lg:py-28 bg-[#FAF9F6]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              Vocación y Experiencia
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              Manos expertas que aman lo que hacen
+            </h2>
+            <p className="mt-3 text-slate-600 text-base sm:text-lg">
+              Conoce a los médicos veterinarios, especialistas en grooming y
+              equipo humano detrás de Clínica Veterinaria San Marcos.
             </p>
           </div>
 
-          <div className="mt-10 bg-[#0D4A3A]/50 border border-[#10B981]/30 rounded-2xl p-6 sm:p-10 shadow-2xl">
-            {/* Barra de progreso */}
-            <div className="mb-8">
-              <div className="flex items-center justify-between text-xs uppercase tracking-[0.16em] font-semibold mb-2.5">
-                <span className="text-[#10B981]">Paso {step} de 3</span>
-                <span className="text-emerald-200/80">
-                  {step === 1 && "Tipo de Atención"}
-                  {step === 2 && "Mascota y Turno"}
-                  {step === 3 && "Confirmación por WhatsApp"}
-                </span>
-              </div>
-              <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[#10B981] transition-all duration-500 rounded-full"
-                  style={{ width: `${(step / 3) * 100}%` }}
-                />
-              </div>
-            </div>
-
-            {/* PASO 1: TIPO DE ATENCIÓN */}
-            {step === 1 && (
-              <div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-white">
-                  1. ¿Qué tipo de atención necesita hoy?
-                </h3>
-
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {INTAKE_SERVICES.map((item: string) => {
-                    const active = serviceType === item;
-                    const isUrgency = item === "Urgencia 24h";
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setServiceType(item)}
-                        className={`p-5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
-                          active
-                            ? isUrgency
-                              ? "border-[#EF4444] bg-[#EF4444]/15 text-white"
-                              : "border-[#10B981] bg-[#10B981]/15 text-white"
-                            : "border-white/15 bg-[#062C22]/60 hover:border-[#10B981]/50 text-emerald-100"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          {isUrgency ? (
-                            <ShieldAlert className="w-5 h-5 text-[#EF4444]" />
-                          ) : (
-                            <Stethoscope className="w-5 h-5 text-[#10B981]" />
-                          )}
-                          <span className="font-semibold text-base">{item}</span>
-                        </div>
-                        <span
-                          className={`h-5 w-5 rounded-full border flex items-center justify-center ${
-                            active
-                              ? isUrgency
-                                ? "border-[#EF4444] bg-[#EF4444] text-white"
-                                : "border-[#10B981] bg-[#10B981] text-[#062C22]"
-                              : "border-white/30"
-                          }`}
-                        >
-                          {active && <Check className="w-3 h-3 stroke-[3]" />}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-8 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="inline-flex items-center gap-2 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.16em] font-bold transition-all cursor-pointer"
-                  >
-                    Continuar al Paso 2
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* PASO 2: MASCOTA Y TURNO PREFERIDO */}
-            {step === 2 && (
-              <div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-white">
-                  2. Cuéntenos sobre su mascota y horario
-                </h3>
-                <p className="mt-1 text-sm text-emerald-200/80">
-                  Servicio elegido:{" "}
-                  <strong className="text-[#10B981]">{serviceType}</strong>
-                </p>
-
-                <div className="mt-6">
-                  <label className="block uppercase tracking-[0.16em] text-xs font-semibold text-emerald-200 mb-3">
-                    Especie de su engreído
-                  </label>
-                  <div className="grid grid-cols-3 gap-3">
-                    {["Perro", "Gato", "Otro"].map((species: string) => {
-                      const active = petType === species;
-                      return (
-                        <button
-                          key={species}
-                          type="button"
-                          onClick={() => setPetType(species)}
-                          className={`py-3.5 px-4 rounded-xl border text-center font-semibold text-sm transition-all cursor-pointer ${
-                            active
-                              ? "border-[#10B981] bg-[#10B981] text-[#062C22]"
-                              : "border-white/15 bg-[#062C22]/60 hover:border-[#10B981]/50 text-white"
-                          }`}
-                        >
-                          {species}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6">
-                  <label className="block uppercase tracking-[0.16em] text-xs font-semibold text-emerald-200 mb-3">
-                    Turno preferido
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {[
-                      { label: "Mañana", hint: "8:30 a. m. – 1:00 p. m." },
-                      { label: "Tarde", hint: "2:00 p. m. – 8:00 p. m." },
-                      { label: "Inmediato", hint: "Atención prioritaria" },
-                    ].map((shift) => {
-                      const active = preferredShift === shift.label;
-                      return (
-                        <button
-                          key={shift.label}
-                          type="button"
-                          onClick={() => setPreferredShift(shift.label)}
-                          className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
-                            active
-                              ? "border-[#10B981] bg-[#10B981]/15 text-white"
-                              : "border-white/15 bg-[#062C22]/60 hover:border-[#10B981]/50 text-emerald-100"
-                          }`}
-                        >
-                          <p className="font-semibold text-sm text-white">
-                            {shift.label}
-                          </p>
-                          <p className="mt-0.5 text-xs text-emerald-200/70">
-                            {shift.hint}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-8 flex items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setStep(1)}
-                    className="text-xs uppercase tracking-[0.16em] text-emerald-200 hover:text-white py-2.5 cursor-pointer"
-                  >
-                    ← Anterior
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStep(3)}
-                    className="inline-flex items-center gap-2 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.16em] font-bold transition-all cursor-pointer"
-                  >
-                    Continuar al Paso 3
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* PASO 3: NOMBRE DEL DUEÑO Y MASCOTA -> RESERVAR POR WHATSAPP */}
-            {step === 3 && (
-              <div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-white">
-                  3. Complete sus datos para reservar
-                </h3>
-                <p className="mt-1 text-sm text-emerald-200/80">
-                  Al presionar el botón se abrirá WhatsApp con su solicitud
-                  lista para enviar.
-                </p>
-
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="owner-name"
-                      className="block uppercase tracking-[0.16em] text-xs font-semibold text-emerald-200 mb-2"
-                    >
-                      Nombre del dueño
-                    </label>
-                    <input
-                      id="owner-name"
-                      type="text"
-                      value={ownerName}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        setOwnerName(e.target.value)
-                      }
-                      placeholder="Ej. María Fernández"
-                      className="w-full rounded-xl bg-[#062C22] border border-white/20 focus:border-[#10B981] focus:outline-none px-4 py-3 text-white placeholder:text-emerald-200/40 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="pet-name"
-                      className="block uppercase tracking-[0.16em] text-xs font-semibold text-emerald-200 mb-2"
-                    >
-                      Nombre de la mascota
-                    </label>
-                    <input
-                      id="pet-name"
-                      type="text"
-                      value={petName}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        setPetName(e.target.value)
-                      }
-                      placeholder="Ej. Toby / Luna"
-                      className="w-full rounded-xl bg-[#062C22] border border-white/20 focus:border-[#10B981] focus:outline-none px-4 py-3 text-white placeholder:text-emerald-200/40 text-sm"
-                    />
-                  </div>
-                </div>
-
-                {/* Resumen visual */}
-                <div className="mt-6 bg-[#062C22]/80 border border-white/15 rounded-xl p-4 grid grid-cols-3 gap-3 text-xs sm:text-sm">
-                  <div>
-                    <span className="text-emerald-300/70 block text-[11px] uppercase">
-                      Atención
-                    </span>
-                    <strong className="text-white">{serviceType}</strong>
-                  </div>
-                  <div>
-                    <span className="text-emerald-300/70 block text-[11px] uppercase">
-                      Mascota
-                    </span>
-                    <strong className="text-white">{petType}</strong>
-                  </div>
-                  <div>
-                    <span className="text-emerald-300/70 block text-[11px] uppercase">
-                      Turno
-                    </span>
-                    <strong className="text-[#10B981]">{preferredShift}</strong>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="text-xs uppercase tracking-[0.16em] text-emerald-200 hover:text-white py-2.5 text-left cursor-pointer"
-                  >
-                    ← Modificar datos
-                  </button>
-
-                  <a
-                    href={waLink(buildBookingWhatsAppMessage())}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-8 py-4 rounded-xl text-xs uppercase tracking-[0.16em] font-bold transition-all shadow-xl"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Reservar por WhatsApp
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. NOSOTROS Y EQUIPO HUMANO REAL */}
-      <section
-        id="equipo"
-        className="py-20 lg:py-28 bg-[#FAF9F6] border-b border-emerald-950/10"
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          {/* Tarjeta destacada de Dirección Médica y Trayectoria 1996 */}
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12">
-            {/* Espacio limpio reservado para fotografía real del Médico Veterinario Fundador */}
-            <div className="lg:col-span-4 bg-[#062C22] text-white p-8 flex flex-col items-center justify-center text-center">
-              <div className="w-full max-w-[240px] border-2 border-dashed border-[#10B981]/50 rounded-2xl py-10 px-6 bg-white/5 flex flex-col items-center">
-                <div className="h-20 w-20 rounded-full bg-[#0D4A3A] border border-[#10B981] flex items-center justify-center text-[#10B981]">
-                  <User className="w-9 h-9" />
-                </div>
-                <span className="mt-4 text-xs uppercase tracking-[0.16em] text-[#10B981] font-semibold">
-                  Dirección Médica
-                </span>
-                <span className="mt-1 text-[11px] text-emerald-200/70">
-                  Espacio reservado para retrato oficial
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-8 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
-              <span className="uppercase tracking-[0.2em] text-xs font-bold text-[#0D4A3A]">
-                Nuestra Historia · Desde 1996
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#062C22] tracking-tight">
-                Médico Veterinario Fundador
-              </h2>
-              <p className="mt-1 text-sm font-semibold text-[#10B981]">
-                30+ años de experiencia clínica en San Juan de Miraflores
-              </p>
-              <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-                Fundada en 1996, Clínica Veterinaria San Marcos nació con el
-                compromiso de brindar medicina veterinaria ética, cercana y con
-                respaldo diagnóstico real a las familias de Lima Sur. Hoy
-                combinamos tres décadas de criterio clínico con tecnología de
-                ecografía, radiografía y atención de urgencias las 24 horas.
-              </p>
-
-              <div className="mt-6 pt-6 border-t border-slate-100 flex flex-wrap gap-6 text-xs font-semibold text-[#062C22]">
-                <span className="inline-flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#10B981]" />
-                  Vocación y trato humano
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#10B981]" />
-                  Equipamiento diagnóstico propio
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#10B981]" />
-                  Respaldo continuo 24/7
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Directorio del Equipo Multidisciplinario */}
-          <div className="mt-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <span className="uppercase tracking-[0.2em] text-xs font-bold text-[#0D4A3A]">
-                Profesionales a cargo de tu engreído
-              </span>
-              <h3 className="mt-2 font-serif text-3xl sm:text-4xl text-[#062C22]">
-                Nuestro Equipo
-              </h3>
-            </div>
-
-            {/* Pestañas de filtro */}
-            <div className="flex flex-wrap gap-2">
-              {[
-                { id: "todos", label: "Todo el equipo" },
-                { id: "veterinario", label: "Equipo Veterinario" },
-                { id: "grooming", label: "Grooming y Estética" },
-                { id: "administrativo", label: "Administración" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() =>
-                    setTeamFilter(
-                      tab.id as
-                        | "todos"
-                        | "veterinario"
-                        | "grooming"
-                        | "administrativo"
-                    )
-                  }
-                  className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    teamFilter === tab.id
-                      ? "bg-[#062C22] text-white"
-                      : "bg-white border border-slate-200 text-slate-600 hover:border-[#062C22]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTeam.map((member: TeamMember) => (
+          {/* Retratos Circulares del Equipo Clínico y Grooming */}
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {CLINICAL_TEAM.map((person: TeamPerson) => (
               <article
-                key={member.name}
-                className="bg-white border border-slate-200 hover:border-[#10B981] rounded-2xl p-6 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+                key={person.name}
+                className="group bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
               >
-                <div>
-                  {/* Espacio reservado limpio para foto real del integrante */}
-                  <div className="h-36 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-800/25 flex flex-col items-center justify-center text-center p-4">
-                    <div className="h-14 w-14 rounded-full bg-[#062C22] text-[#10B981] font-serif text-xl flex items-center justify-center">
-                      {member.initials}
-                    </div>
-                    <span className="mt-2 text-[10px] uppercase tracking-[0.16em] text-slate-500">
-                      Foto de perfil
-                    </span>
-                  </div>
-
-                  <span className="mt-4 inline-block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0D4A3A]">
-                    {member.role}
+                {/* Avatar circular grande con anillo de color y espacio reservado para foto real */}
+                <div
+                  className={`relative h-32 w-32 rounded-full ring-4 ${person.ringClass} ring-offset-4 ring-offset-white ${person.bgClass} flex flex-col items-center justify-center transition-transform duration-300 group-hover:scale-105`}
+                >
+                  <span className="text-3xl font-extrabold tracking-tight">
+                    {person.initials}
                   </span>
-                  <h4 className="mt-1 font-serif text-xl text-[#062C22]">
-                    {member.name}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {member.credential}
-                  </p>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider opacity-75 mt-0.5">
+                    Foto oficial
+                  </span>
                 </div>
+
+                <span className="mt-6 px-3.5 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700">
+                  {person.badgeText}
+                </span>
+
+                <h3 className="mt-3 text-xl font-extrabold text-slate-900 leading-snug">
+                  {person.name}
+                </h3>
+
+                <p className="mt-1 text-sm font-bold text-emerald-700">
+                  {person.role}
+                </p>
+
+                <p className="mt-2 text-xs sm:text-sm text-slate-500">
+                  {person.detail}
+                </p>
               </article>
             ))}
           </div>
+
+          {/* Equipo Administrativo en píldoras circulares */}
+          <div className="mt-14 bg-white rounded-[2.5rem] p-8 sm:p-10 border border-slate-100 shadow-sm">
+            <div className="text-center mb-8">
+              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500">
+                Atención y Coordinación en Sede
+              </span>
+              <h3 className="mt-1 text-2xl font-extrabold text-slate-900">
+                Equipo Administrativo
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {ADMIN_TEAM.map((admin: TeamPerson) => (
+                <div
+                  key={admin.name}
+                  className="flex items-center gap-4 bg-[#FAF9F6] p-4 rounded-full border border-slate-200/70"
+                >
+                  <div className="h-16 w-16 rounded-full bg-white ring-2 ring-emerald-400 flex flex-col items-center justify-center shrink-0 text-slate-800">
+                    <span className="font-extrabold text-base">
+                      {admin.initials}
+                    </span>
+                    <span className="text-[8px] uppercase text-slate-400">
+                      Foto
+                    </span>
+                  </div>
+                  <div className="pr-3">
+                    <p className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">
+                      {admin.name}
+                    </p>
+                    <p className="text-xs font-semibold text-emerald-700 mt-0.5">
+                      {admin.role}
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {admin.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. UBICACIÓN CON MAPA FUNCIONAL DE GOOGLE MAPS */}
+      {/* SECCIÓN 4: AGENDADOR RÁPIDO EN 3 PASOS + MAPA REAL DE SAN JUAN DE MIRAFLORES */}
       <section
-        id="ubicacion"
-        className="py-20 lg:py-24 bg-[#062C22] text-white border-b border-white/10"
+        id="agendador"
+        className="py-20 lg:py-28 bg-gradient-to-b from-emerald-50/70 to-white border-t border-emerald-100"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
-              <span className="uppercase tracking-[0.2em] text-xs font-bold text-[#10B981]">
-                San Juan de Miraflores · Lima
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Agendador Rápido en 3 Pasos */}
+            <div className="lg:col-span-6 bg-white rounded-[2.5rem] border border-emerald-100 shadow-2xl shadow-emerald-950/5 p-7 sm:p-10">
+              <span className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                <Calendar className="w-3.5 h-3.5" />
+                Reserva por WhatsApp
               </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-5xl text-white">
-                Visítanos en nuestra sede.
+              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Agendador Rápido en 3 Pasos
               </h2>
-              <p className="mt-3 text-emerald-100/80 text-sm sm:text-base leading-relaxed">
-                Ubicados en una avenida principal de fácil acceso para consultas
-                programadas y atención de emergencias las 24 horas.
+              <p className="mt-2 text-sm sm:text-base text-slate-600">
+                Arma tu cita en segundos y envíala directo a nuestro WhatsApp.
               </p>
 
-              <div className="mt-7 space-y-4 border-t border-white/10 pt-6 text-sm">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-emerald-300/70">
-                      Dirección
-                    </p>
-                    <p className="text-white font-medium">{ADDRESS}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <PhoneCall className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-emerald-300/70">
-                      WhatsApp y Central
-                    </p>
-                    <a
-                      href={waLink(
-                        "Hola Clínica Veterinaria San Marcos, deseo consultar cómo llegar a su sede."
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white hover:text-[#10B981] font-medium transition-colors"
-                    >
-                      +51 922 943 844
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-emerald-300/70">
-                      Correo Oficial
-                    </p>
-                    <a
-                      href="mailto:clivetsanmarcos@gmail.com"
-                      className="text-white hover:text-[#10B981] font-medium transition-colors"
-                    >
-                      clivetsanmarcos@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Users className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-emerald-300/70">
-                      Horarios de Atención
-                    </p>
-                    <p className="text-white">
-                      Lunes a Sábado: 8:30 a. m. – 8:00 p. m.
-                    </p>
-                    <p className="text-emerald-100/85">
-                      Domingos y feriados: 9:00 a. m. – 4:00 p. m.
-                    </p>
-                    <p className="text-[#EF4444] font-semibold mt-0.5">
-                      Emergencias Veterinarias 24h
-                    </p>
-                  </div>
-                </div>
+              {/* Indicador de pasos en píldoras */}
+              <div className="mt-7 flex items-center gap-2">
+                {[1, 2, 3].map((num: number) => (
+                  <div
+                    key={num}
+                    className={`h-2.5 flex-1 rounded-full transition-all duration-300 ${
+                      num <= bookingStep ? "bg-emerald-600" : "bg-slate-200"
+                    }`}
+                  />
+                ))}
               </div>
 
-              <div className="mt-7">
+              {/* PASO 1: SERVICIO */}
+              {bookingStep === 1 && (
+                <div className="mt-7">
+                  <p className="text-sm font-extrabold text-slate-900">
+                    Paso 1 de 3 · ¿Qué servicio necesitas?
+                  </p>
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      "Consulta Médica",
+                      "Baño / Grooming",
+                      "Ecografía / Rayos X",
+                      "Urgencia 24h",
+                    ].map((srv: string) => {
+                      const active = bookingService === srv;
+                      const isUrg = srv === "Urgencia 24h";
+                      return (
+                        <button
+                          key={srv}
+                          type="button"
+                          onClick={() => setBookingService(srv)}
+                          className={`p-4 rounded-2xl border text-left font-bold text-sm flex items-center justify-between transition-all cursor-pointer ${
+                            active
+                              ? isUrg
+                                ? "bg-rose-500 text-white border-rose-500 shadow-md"
+                                : "bg-emerald-600 text-white border-emerald-600 shadow-md"
+                              : "bg-[#FAF9F6] hover:bg-emerald-50 text-slate-800 border-slate-200"
+                          }`}
+                        >
+                          <span>{srv}</span>
+                          {active && <Check className="w-4 h-4 stroke-[3]" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-7 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(2)}
+                      className="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-7 py-3.5 rounded-full text-sm font-bold transition-colors cursor-pointer"
+                    >
+                      Siguiente
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* PASO 2: MASCOTA Y HORARIO */}
+              {bookingStep === 2 && (
+                <div className="mt-7">
+                  <p className="text-sm font-extrabold text-slate-900">
+                    Paso 2 de 3 · Mascota y horario preferido
+                  </p>
+
+                  <div className="mt-4">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">
+                      ¿Quién nos visita?
+                    </span>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {[
+                        { label: "Perro", emoji: "🐶" },
+                        { label: "Gato", emoji: "🐱" },
+                        { label: "Otro", emoji: "🐾" },
+                      ].map((pet) => {
+                        const active = bookingPet === pet.label;
+                        return (
+                          <button
+                            key={pet.label}
+                            type="button"
+                            onClick={() => setBookingPet(pet.label)}
+                            className={`py-3 px-3 rounded-2xl border text-center font-bold text-sm transition-all cursor-pointer ${
+                              active
+                                ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                                : "bg-[#FAF9F6] text-slate-800 border-slate-200 hover:border-emerald-300"
+                            }`}
+                          >
+                            <span className="block text-lg">{pet.emoji}</span>
+                            <span>{pet.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="mt-5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">
+                      Turno preferido
+                    </span>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {[
+                        { label: "Mañana", icon: Sun },
+                        { label: "Tarde", icon: Sunset },
+                        { label: "Inmediato", icon: Zap },
+                      ].map((shift) => {
+                        const IconComp = shift.icon;
+                        const active = bookingShift === shift.label;
+                        return (
+                          <button
+                            key={shift.label}
+                            type="button"
+                            onClick={() => setBookingShift(shift.label)}
+                            className={`py-3 px-3 rounded-2xl border flex flex-col items-center gap-1 font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+                              active
+                                ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                                : "bg-[#FAF9F6] text-slate-800 border-slate-200 hover:border-emerald-300"
+                            }`}
+                          >
+                            <IconComp className="w-4 h-4" />
+                            <span>{shift.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="mt-7 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(1)}
+                      className="text-xs font-bold text-slate-500 hover:text-slate-900 cursor-pointer"
+                    >
+                      ← Atrás
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(3)}
+                      className="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-7 py-3.5 rounded-full text-sm font-bold transition-colors cursor-pointer"
+                    >
+                      Siguiente
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* PASO 3: NOMBRE Y ENVÍO A WHATSAPP */}
+              {bookingStep === 3 && (
+                <div className="mt-7">
+                  <p className="text-sm font-extrabold text-slate-900">
+                    Paso 3 de 3 · Tus datos para confirmar
+                  </p>
+
+                  <div className="mt-4 space-y-3.5">
+                    <div>
+                      <label
+                        htmlFor="tutor-name-input"
+                        className="block text-xs font-bold text-slate-600 mb-1"
+                      >
+                        Tu nombre
+                      </label>
+                      <input
+                        id="tutor-name-input"
+                        type="text"
+                        value={ownerName}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                          setOwnerName(e.target.value)
+                        }
+                        placeholder="Ej. Andrea Salazar"
+                        className="w-full rounded-2xl bg-[#FAF9F6] border border-slate-200 focus:border-emerald-500 focus:outline-none px-4 py-3 text-sm text-slate-900"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="pet-name-input"
+                        className="block text-xs font-bold text-slate-600 mb-1"
+                      >
+                        Nombre de tu engreído
+                      </label>
+                      <input
+                        id="pet-name-input"
+                        type="text"
+                        value={petName}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                          setPetName(e.target.value)
+                        }
+                        placeholder="Ej. Max / Michi"
+                        className="w-full rounded-2xl bg-[#FAF9F6] border border-slate-200 focus:border-emerald-500 focus:outline-none px-4 py-3 text-sm text-slate-900"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-5 bg-emerald-50/80 rounded-2xl p-4 text-xs text-emerald-950 flex flex-wrap gap-3 justify-between">
+                    <span>
+                      <strong>Servicio:</strong> {bookingService}
+                    </span>
+                    <span>
+                      <strong>Mascota:</strong> {bookingPet}
+                    </span>
+                    <span>
+                      <strong>Turno:</strong> {bookingShift}
+                    </span>
+                  </div>
+
+                  <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(2)}
+                      className="text-xs font-bold text-slate-500 hover:text-slate-900 text-left cursor-pointer"
+                    >
+                      ← Cambiar datos
+                    </button>
+
+                    <a
+                      href={waLink(buildWhatsAppBookingText())}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-7 py-4 rounded-full text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Enviar reserva por WhatsApp
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Mapa Real Interactivo de San Juan de Miraflores */}
+            <div
+              id="ubicacion"
+              className="lg:col-span-6 bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-950/5 p-7 sm:p-10"
+            >
+              <span className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                <MapPin className="w-3.5 h-3.5" />
+                San Juan de Miraflores
+              </span>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Encuéntranos fácilmente
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-600">
+                {ADDRESS}
+              </p>
+
+              {/* Iframe funcional de Google Maps */}
+              <div className="mt-6 w-full h-64 sm:h-72 rounded-[1.75rem] overflow-hidden border border-slate-200 bg-slate-100">
+                <iframe
+                  title="Mapa Clínica Veterinaria San Marcos - Av. San Juan 581, San Juan de Miraflores"
+                  src={GOOGLE_MAPS_EMBED}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="text-xs sm:text-sm text-slate-600">
+                  <p className="font-bold text-slate-900">
+                    Central y WhatsApp: +51 922 943 844
+                  </p>
+                  <p>clivetsanmarcos@gmail.com</p>
+                </div>
+
                 <a
                   href={GOOGLE_MAPS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-6 py-3.5 rounded-xl text-xs uppercase tracking-[0.15em] font-bold transition-all"
+                  className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold transition-colors shrink-0"
                 >
-                  <MapPin className="w-4 h-4" />
-                  Cómo llegar en Google Maps
+                  Abrir en Google Maps
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
-              </div>
-            </div>
-
-            {/* Iframe Funcional de Google Maps (Soluciona el mapa gris roto) */}
-            <div className="lg:col-span-7">
-              <div className="bg-[#0D4A3A] border border-[#10B981]/30 rounded-2xl p-2.5 shadow-2xl">
-                <div className="w-full h-80 sm:h-[400px] rounded-xl overflow-hidden bg-slate-900">
-                  <iframe
-                    title="Ubicación Clínica Veterinaria San Marcos - Av. San Juan 581, San Juan de Miraflores"
-                    src={GOOGLE_MAPS_EMBED}
-                    className="w-full h-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. FOOTER MINIMALISTA */}
-      <footer className="bg-[#041F18] text-emerald-200/75 py-12">
+      {/* 4. PIE DE PÁGINA (FOOTER) CON CRÉDITO Y ENLACE A CUATROWEB */}
+      <footer className="bg-white border-t border-slate-200 py-12">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <div>
-              <p className="font-serif text-white text-xl">
-                Clínica Veterinaria San Marcos
-              </p>
-              <p className="mt-1 text-xs text-emerald-200/70">
-                Fundada en 1996 · {ADDRESS}
-              </p>
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/logo-sanmarcos.png"
+                alt="Clínica Veterinaria San Marcos"
+                className="h-10 w-auto object-contain"
+              />
+              <div>
+                <p className="font-extrabold text-slate-900 text-base">
+                  Clínica Veterinaria San Marcos
+                </p>
+                <p className="text-xs text-slate-500 mt-0.5">{ADDRESS}</p>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-xs">
-              <a
-                href="mailto:clivetsanmarcos@gmail.com"
-                className="hover:text-[#10B981] transition-colors"
-              >
-                clivetsanmarcos@gmail.com
-              </a>
-              <span className="text-white/20">|</span>
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-slate-600">
               <a
                 href={waLink(
-                  "Hola Clínica Veterinaria San Marcos, deseo comunicarme con recepción."
+                  "Hola Clínica Veterinaria San Marcos, deseo comunicarme con ustedes."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#10B981] transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors"
               >
-                WhatsApp: +51 922 943 844
+                <PhoneCall className="w-4 h-4 text-emerald-600" />
+                +51 922 943 844
+              </a>
+              <span className="text-slate-300">|</span>
+              <a
+                href="mailto:clivetsanmarcos@gmail.com"
+                className="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-emerald-600" />
+                clivetsanmarcos@gmail.com
               </a>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <p className="text-emerald-200/50">
-              © {new Date().getFullYear()} Clínica Veterinaria San Marcos. Todos
-              los derechos reservados.
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <p>
+              © {new Date().getFullYear()} Clínica Veterinaria San Marcos.
+              Fundada en 1996.
             </p>
-            <p className="uppercase tracking-[0.2em] text-[#10B981] font-semibold">
-              Propuesta de Diseño Web · Vista Previa
+            <p>
+              Diseñado por{" "}
+              <a
+                href="https://cuatroweb.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-emerald-600 underline hover:text-emerald-700"
+              >
+                CuatroWeb
+              </a>
             </p>
           </div>
         </div>
       </footer>
 
-      {/* BOTÓN FLOTANTE DE WHATSAPP */}
+      {/* BOTÓN FLOTANTE PÍLDORA DE WHATSAPP */}
       <a
         href={waLink(
           "Hola Clínica Veterinaria San Marcos, deseo agendar una consulta para mi mascota."
@@ -1484,10 +1415,10 @@ export function VetClinicPage() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp a Clínica Veterinaria San Marcos"
-        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 bg-[#10B981] hover:bg-emerald-400 text-[#062C22] px-4 py-3.5 rounded-full shadow-2xl font-bold text-xs uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5"
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-emerald-900/30 font-bold text-xs sm:text-sm transition-all hover:-translate-y-0.5"
       >
         <MessageCircle className="w-5 h-5" />
-        <span className="hidden sm:inline">WhatsApp · 922 943 844</span>
+        <span className="hidden sm:inline">WhatsApp Directo</span>
       </a>
     </div>
   );
